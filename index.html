@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>이란 전쟁 — 모둠 토의</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0D1A14; --surface: #14231B; --surface2: #1A2D23;
+  --border: #2A4034; --border-light: #3A5A48;
+  --accent: #C9A84C; --accent-dim: #C9A84C30;
+  --red: #C0392B; --blue: #4A90D9; --green: #27AE60;
+  --orange: #E67E22; --purple: #8E44AD;
+  --text: #D4E0D8; --text-bright: #EAF2EC;
+  --sub: #8BA898; --muted: #4A6B56;
+  --fd: 'Playfair Display','Noto Serif KR',serif;
+  --fb: 'Noto Sans KR',sans-serif;
+  --fs: 'Noto Serif KR',serif;
+  --fm: 'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(ellipse at 20% 50%,#1A2D2315 0%,transparent 50%),
+  url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60L60 0M-15 15L15-15M45 75L75 45' stroke='%232A4034' stroke-width='0.3' opacity='0.3'/%3E%3C/svg%3E")}
+
+/* ── VIEWS ── */
+.view{display:none;min-height:100vh}
+.view.active{display:block}
+
+/* ── HOME ── */
+.home-header{padding:40px 20px 32px;text-align:center;max-width:640px;margin:0 auto}
+.home-tag{font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;color:var(--accent);margin-bottom:16px}
+.home-header h1{font-family:var(--fd);font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900;color:var(--text-bright);line-height:1.2;margin-bottom:12px}
+.home-header h1 em{font-style:italic;color:var(--accent)}
+.home-sub{font-family:var(--fs);font-size:.88rem;color:var(--sub);line-height:1.7;margin-bottom:20px}
+.home-meta{font-family:var(--fm);font-size:.58rem;color:var(--muted);letter-spacing:.1em}
+
+/* ── BRIEFING ── */
+.briefing-box{max-width:640px;margin:0 auto;padding:0 20px 24px}
+.briefing{background:var(--accent-dim);border:1px solid var(--accent);border-left:3px solid var(--accent);padding:16px;border-radius:2px;margin-bottom:16px}
+.briefing strong{font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:6px}
+.briefing p{font-family:var(--fs);font-size:.85rem;color:var(--text);line-height:1.8}
+
+.flow-strip{display:flex;gap:5px;margin-bottom:16px}
+.flow-step{flex:1;background:var(--surface);border:1px solid var(--border);padding:10px 6px;text-align:center;border-radius:2px}
+.flow-num{font-family:var(--fm);font-size:.58rem;color:var(--accent);display:block}
+.flow-label{font-size:.7rem;color:var(--sub);display:block;margin-top:2px}
+.flow-time{font-family:var(--fm);font-size:.55rem;color:var(--muted);display:block;margin-top:1px}
+
+.rules{background:var(--surface);border:1px solid var(--border);padding:14px;border-radius:2px;margin-bottom:24px}
+.rules p{font-size:.82rem;color:var(--sub);line-height:1.8}
+
+/* ── GROUP CARDS ── */
+.cards-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;color:var(--accent);max-width:640px;margin:0 auto;padding:0 20px 12px;border-top:1px solid var(--border);padding-top:20px}
+.cards-grid{max-width:640px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.group-card{background:var(--surface);border:1px solid var(--border);padding:20px 16px;border-radius:3px;cursor:pointer;transition:all .2s;text-align:center;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden}
+.group-card:hover,.group-card:active{border-color:var(--accent);transform:translateY(-2px)}
+.group-card .gc-badge{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.2rem;font-weight:900;color:var(--bg);border-radius:2px;margin-bottom:10px}
+.group-card h3{font-family:var(--fd);font-size:.95rem;color:var(--text-bright);margin-bottom:6px;line-height:1.3}
+.group-card .gc-role{font-family:var(--fm);font-size:.55rem;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;display:block}
+.group-card p{font-size:.78rem;color:var(--sub);line-height:1.5}
+.group-card.full-width{grid-column:1/-1}
+
+/* ── GROUP VIEW ── */
+.gv-top{padding:20px 20px 16px;position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border)}
+.gv-top-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.back-btn{background:none;border:1px solid var(--border);color:var(--sub);font-family:var(--fm);font-size:.65rem;padding:8px 14px;cursor:pointer;border-radius:2px;letter-spacing:.08em;-webkit-tap-highlight-color:transparent}
+.back-btn:active{background:var(--surface)}
+.gv-title{font-family:var(--fd);font-size:1rem;color:var(--text-bright);font-weight:700}
+
+.gv-content{max-width:640px;margin:0 auto;padding:20px 20px 60px}
+
+/* ── SHARED COMPONENTS ── */
+.section-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;color:var(--accent);margin:28px 0 14px;padding-top:20px;border-top:1px solid var(--border)}
+.source-guide{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--green);padding:16px;margin-bottom:14px;border-radius:2px}
+.source-guide strong{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--green);display:block;margin-bottom:6px}
+.source-guide p{font-size:.82rem;color:var(--text);line-height:1.8}
+.reading-lens{background:var(--surface);border:1px solid var(--border);padding:16px;margin-bottom:14px;border-radius:2px}
+.reading-lens h4{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--orange);margin-bottom:8px}
+.reading-lens p{font-size:.82rem;color:var(--sub);line-height:1.8}
+.ctx{background:var(--surface);border:1px solid var(--border);padding:18px;margin-bottom:14px;border-radius:2px}
+.ctx h4{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--accent);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.ctx ul{list-style:none;padding:0}
+.ctx li{font-family:var(--fs);font-size:.85rem;color:var(--text);line-height:1.8;padding:6px 0 6px 16px;position:relative;border-bottom:1px solid var(--border)}
+.ctx li:last-child{border-bottom:none}
+.ctx li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stat-item{background:var(--surface2);border:1px solid var(--border);padding:12px 8px;text-align:center;border-radius:2px}
+.stat-value{font-family:var(--fm);font-size:1.1rem;font-weight:600;color:var(--accent)}
+.stat-label{font-size:.65rem;color:var(--muted);margin-top:2px}
+.concept{background:var(--surface);border:1px solid var(--accent);border-left:3px solid var(--accent);padding:16px;margin:16px 0;border-radius:2px}
+.concept strong{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:6px}
+.concept p{font-family:var(--fs);font-size:.85rem;color:var(--text);line-height:1.8}
+.vs-box{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.vs-side{padding:14px;background:var(--surface)}
+.vs-side h5{font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;margin-bottom:6px}
+.vs-side.left h5{color:var(--red)}.vs-side.right h5{color:var(--blue)}
+.vs-side.left{border-right:2px solid var(--accent)}
+.vs-side p{font-size:.78rem;color:var(--sub);line-height:1.6}
+.qc{background:var(--surface);border:1px solid var(--border);padding:18px;margin-bottom:12px;border-radius:2px}
+.qc.core{border-left:3px solid var(--accent)}
+.qn{font-family:var(--fm);font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-bottom:6px}
+.qc.core .qn::after{content:' · 핵심';color:var(--accent)}
+.qt{font-family:var(--fs);font-size:.92rem;color:var(--text-bright);line-height:1.7;font-weight:600}
+.qh{font-size:.78rem;color:var(--sub);margin-top:8px;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);line-height:1.6;border-radius:2px}
+.memo{background:var(--surface);border:1px solid var(--border);padding:18px;margin:20px 0;border-radius:2px}
+.memo h4{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
+.memo-label{font-family:var(--fm);font-size:.55rem;color:var(--muted);letter-spacing:.06em;margin-bottom:3px}
+.memo-field{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--fs);font-size:.88rem;padding:10px;margin-bottom:8px;border-radius:2px;resize:vertical;min-height:50px;line-height:1.7}
+.memo-field::placeholder{color:var(--muted)}.memo-field:focus{outline:none;border-color:var(--accent)}
+.pres{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);padding:18px;border-radius:2px;margin-bottom:20px}
+.pres h4{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--orange);margin-bottom:10px}
+.pres p{font-size:.82rem;color:var(--sub);line-height:1.8}
+
+/* ── SYNTHESIS ── */
+.synth{background:linear-gradient(135deg,#1A2D23,#14231B);border:2px solid var(--accent);padding:20px;margin:24px 0;border-radius:3px}
+.synth h3{font-family:var(--fd);font-size:1rem;color:var(--accent);margin-bottom:14px;text-align:center}
+.synth-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.synth-cell{background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:2px}
+.synth-cell .cl{font-family:var(--fm);font-size:.55rem;letter-spacing:.08em;margin-bottom:4px;display:block}
+.synth-cell p{font-size:.78rem;color:var(--sub);line-height:1.5}
+
+.footer{text-align:center;padding:20px;margin-top:20px;border-top:1px solid var(--border)}
+.footer p{font-family:var(--fm);font-size:.55rem;color:var(--muted);letter-spacing:.06em}
+
+/* ── GLOSSARY ── */
+.gloss-btn{position:fixed;bottom:20px;right:20px;z-index:50;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--bg);border:none;font-family:var(--fd);font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.gloss-btn:active{transform:scale(.92)}
+.gloss-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;opacity:0;pointer-events:none;transition:opacity .25s}
+.gloss-overlay.open{opacity:1;pointer-events:auto}
+.gloss-panel{position:fixed;bottom:0;left:0;right:0;z-index:101;background:var(--surface);border-top:2px solid var(--accent);border-radius:14px 14px 0 0;max-height:85vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.22,1,.36,1);-webkit-overflow-scrolling:touch}
+.gloss-panel.open{transform:translateY(0)}
+.gloss-handle{width:36px;height:4px;background:var(--border-light);border-radius:2px;margin:10px auto 0}
+.gloss-header{padding:16px 20px 8px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:2}
+.gloss-header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gloss-header h3{font-family:var(--fd);font-size:1rem;color:var(--accent)}
+.gloss-close{background:none;border:1px solid var(--border);color:var(--sub);font-family:var(--fm);font-size:.6rem;padding:6px 12px;cursor:pointer;border-radius:2px;letter-spacing:.08em}
+.gloss-search{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--fb);font-size:.85rem;padding:10px 14px 10px 36px;border-radius:3px;outline:none;-webkit-appearance:none;appearance:none}
+.gloss-search:focus{border-color:var(--accent)}
+.gloss-search::placeholder{color:var(--muted)}
+.gloss-search-wrap{position:relative}
+.gloss-search-wrap::before{content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.8rem;pointer-events:none}
+.gloss-no-result{text-align:center;padding:30px 0;color:var(--muted);font-size:.82rem}
+.gloss-body{padding:16px 20px 40px}
+
+/* glossary list view */
+.gloss-list-tag{font-family:var(--fm);font-size:.55rem;letter-spacing:.15em;color:var(--muted);margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--border)}
+.gloss-list-tag:first-child{border-top:none;margin-top:0;padding-top:0}
+.gloss-item{background:var(--surface2);border:1px solid var(--border);padding:14px 16px;margin-bottom:8px;border-radius:3px;cursor:pointer;transition:border-color .15s;-webkit-tap-highlight-color:transparent}
+.gloss-item:active{border-color:var(--accent)}
+.gloss-item h4{font-family:var(--fd);font-size:.9rem;color:var(--text-bright);margin-bottom:4px}
+.gloss-item .gi-sub{font-size:.72rem;color:var(--sub);line-height:1.5}
+.gloss-item .gi-arrow{float:right;color:var(--muted);font-size:.8rem;margin-top:2px}
+
+/* glossary detail view */
+.gloss-detail{display:none}
+.gloss-detail.active{display:block}
+.gloss-detail-back{background:none;border:none;color:var(--accent);font-family:var(--fm);font-size:.65rem;cursor:pointer;padding:0 0 12px;letter-spacing:.08em}
+.gloss-detail h2{font-family:var(--fd);font-size:1.2rem;color:var(--text-bright);margin-bottom:4px}
+.gloss-detail .gd-en{font-family:var(--fm);font-size:.6rem;color:var(--muted);letter-spacing:.08em;margin-bottom:16px;display:block}
+.gloss-detail .gd-tldr{background:var(--accent-dim);border-left:3px solid var(--accent);padding:12px 14px;margin-bottom:16px;border-radius:2px}
+.gloss-detail .gd-tldr p{font-family:var(--fs);font-size:.85rem;color:var(--text);line-height:1.8}
+.gloss-detail .gd-section{margin-bottom:16px}
+.gloss-detail .gd-section h5{font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;color:var(--accent);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.gloss-detail .gd-section p{font-size:.84rem;color:var(--text);line-height:1.85}
+.gloss-detail .gd-section ul{list-style:none;padding:0}
+.gloss-detail .gd-section li{font-size:.84rem;color:var(--text);line-height:1.8;padding:4px 0 4px 14px;position:relative}
+.gloss-detail .gd-section li::before{content:'·';position:absolute;left:0;color:var(--accent);font-weight:900}
+.gloss-detail .gd-timeline{border-left:2px solid var(--accent);padding-left:14px;margin:8px 0}
+.gloss-detail .gd-timeline .tl-item{margin-bottom:10px}
+.gloss-detail .gd-timeline .tl-year{font-family:var(--fm);font-size:.6rem;color:var(--accent);display:block}
+.gloss-detail .gd-timeline .tl-text{font-size:.82rem;color:var(--text);line-height:1.7}
+
+/* inline trigger */
+.gt{color:var(--accent);cursor:pointer;border-bottom:1px dotted var(--accent);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.gt::after{content:' ⓘ';font-size:.65em;vertical-align:super;opacity:.7}
+
+/* ── ENHANCEMENT COMPONENTS ── */
+/* lexicon — 원문에서 만날 단어들 */
+.lexicon{background:var(--surface2);border:1px solid var(--border);border-left:3px solid #6FA586;padding:14px 16px;margin-bottom:14px;border-radius:2px}
+.lexicon-title{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;color:#6FA586;margin-bottom:10px;display:block}
+.lexicon-title::before{content:'▢ ';opacity:.7}
+.lex-list{display:grid;grid-template-columns:1fr;gap:8px}
+.lex-item{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--border)}
+.lex-item:first-child{border-top:none;padding-top:0}
+.lex-word{font-family:var(--fs);font-size:.82rem;color:var(--text-bright);font-weight:700;white-space:nowrap;padding-top:1px}
+.lex-word::before{content:'「';color:#6FA586;margin-right:1px}
+.lex-word::after{content:'」';color:#6FA586;margin-left:1px}
+.lex-prompt{font-family:var(--fs);font-size:.78rem;color:var(--sub);line-height:1.65;font-style:italic}
+
+/* deep-read — 원문 해부 */
+.deep-read{background:linear-gradient(180deg,#1A2233,#14231B);border:1px solid #7B4FA3;border-left:3px solid #A778D6;padding:18px 16px;margin:14px 0;border-radius:2px;position:relative}
+.deep-read-tag{font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;color:#C9A0F0;margin-bottom:10px;display:block}
+.deep-read-tag::before{content:'▦ ';opacity:.7}
+.deep-read-quote{font-family:var(--fs);font-style:italic;font-size:.92rem;color:var(--text-bright);line-height:1.65;padding:10px 12px 10px 16px;border-left:2px solid #A778D6;background:rgba(167,120,214,.08);margin-bottom:12px;border-radius:0 2px 2px 0}
+.deep-read-quote::before{content:'"';font-family:var(--fd);font-size:1.4rem;color:#A778D6;margin-right:2px;vertical-align:-4px}
+.deep-read-quote::after{content:'"';font-family:var(--fd);font-size:1.4rem;color:#A778D6;margin-left:2px;vertical-align:-4px}
+.deep-read-qs{list-style:none;padding:0;margin:0}
+.deep-read-qs li{font-family:var(--fs);font-size:.82rem;color:var(--text);line-height:1.7;padding:6px 0 6px 18px;position:relative;border-bottom:1px dotted #3A2E4A}
+.deep-read-qs li:last-child{border-bottom:none}
+.deep-read-qs li::before{content:'?';position:absolute;left:0;color:#C9A0F0;font-family:var(--fd);font-weight:900;font-size:.95rem;top:4px}
+
+/* concept-ext — 기존 concept 하단 확장 */
+.concept-ext{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-light)}
+.concept-ext-label{font-family:var(--fm);font-size:.55rem;letter-spacing:.1em;color:var(--muted);margin-bottom:8px;display:block}
+.concept-ext-grid{display:grid;grid-template-columns:1fr;gap:6px}
+.concept-ext-item{font-family:var(--fs);font-size:.78rem;color:var(--text);line-height:1.65;padding:6px 10px;background:rgba(201,168,76,.05);border-left:2px solid var(--accent);border-radius:2px}
+.concept-ext-item b{font-weight:700;color:var(--accent);margin-right:4px}
+
+/* hint-stack — 계단식 힌트 (details/summary) */
+.hint-stack{margin-top:10px;border-top:1px dotted var(--border)}
+.hint-stack summary{font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted);padding:8px 0 6px;cursor:pointer;list-style:none;outline:none;-webkit-tap-highlight-color:transparent;user-select:none}
+.hint-stack summary::-webkit-details-marker{display:none}
+.hint-stack summary::before{content:'▸ ';color:var(--accent);transition:transform .2s;display:inline-block}
+.hint-stack[open] summary::before{content:'▾ '}
+.hint-stack summary:active{color:var(--accent)}
+.hint-stack-body{padding:4px 0 2px}
+.hint-step{font-family:var(--fs);font-size:.78rem;color:var(--text);line-height:1.7;padding:8px 10px 8px 12px;margin-bottom:6px;background:var(--surface2);border-left:2px solid var(--border-light);border-radius:0 2px 2px 0;position:relative}
+.hint-step:last-child{margin-bottom:0}
+.hint-step-num{font-family:var(--fm);font-size:.55rem;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:3px}
+
+/* home glossary card */
+.glossary-card{max-width:640px;margin:0 auto 30px;padding:0 20px}
+.glossary-card-inner{background:var(--surface);border:1px solid var(--accent);padding:16px 20px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:14px;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.glossary-card-inner:active{background:var(--surface2)}
+.glossary-card-inner .gc-icon{font-size:1.4rem;flex-shrink:0}
+.glossary-card-inner .gc-text h4{font-family:var(--fd);font-size:.88rem;color:var(--accent);margin-bottom:2px}
+.glossary-card-inner .gc-text p{font-size:.72rem;color:var(--sub);line-height:1.4}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ -->
+<!-- HOME VIEW -->
+<!-- ═══════════════════════════════════ -->
+<div class="view active" id="home">
+
+<div class="home-header">
+  <div class="home-tag">INTERNATIONAL POLITICS · GROUP DISCUSSION</div>
+  <h1>이란 전쟁,<br><em>다섯 개의 시선</em></h1>
+  <p class="home-sub">같은 전쟁을 다섯 관점으로 읽는다.<br>아래에서 우리 모둠의 주제를 선택하세요.</p>
+  <div class="home-meta">20명 · 5모둠 × 4명 · 50분</div>
+</div>
+
+<div class="briefing-box">
+  <div class="briefing">
+    <strong>상황 브리핑 — 2026년 3월</strong>
+    <p>미국·이스라엘이 이란을 공습. 해군 92% 파괴, 최고지도자 사망. 그러나 이란은 항복 거부. 호르무즈 봉쇄, 유가 2배, 전쟁은 7개 전선으로 확산. 한 달째 끝이 보이지 않는다.</p>
+  </div>
+  <div class="flow-strip">
+    <div class="flow-step"><span class="flow-num">①</span><span class="flow-label">자료 읽기</span><span class="flow-time">10분</span></div>
+    <div class="flow-step"><span class="flow-num">②</span><span class="flow-label">모둠 토의</span><span class="flow-time">15분</span></div>
+    <div class="flow-step"><span class="flow-num">③</span><span class="flow-label">전체 발표</span><span class="flow-time">15분</span></div>
+    <div class="flow-step"><span class="flow-num">④</span><span class="flow-label">종합 토론</span><span class="flow-time">10분</span></div>
+  </div>
+  <div class="rules">
+    <p>▸ 정답 없음. 근거가 있으면 됨<br>▸ "나는 ~라고 생각한다. 왜냐하면 ~"<br>▸ 상대 발표 중 메모 → 반론 준비<br>▸ 모둠원 전원 최소 1회 발언</p>
+  </div>
+</div>
+
+<div class="glossary-card">
+  <div class="glossary-card-inner" onclick="openGlossary()">
+    <div class="gc-icon">辞</div>
+    <div class="gc-text">
+      <h4>용어사전</h4>
+      <p>수니파·시아파, IRGC, 호르무즈 해협 등 21개 핵심 용어 해설</p>
+    </div>
+  </div>
+</div>
+
+<div class="cards-label">우리 모둠 주제 선택</div>
+<div class="cards-grid">
+
+  <div class="group-card" onclick="showGroup('a')">
+    <div class="gc-badge" style="background:var(--green)">A</div>
+    <span class="gc-role">GEOGRAPHY</span>
+    <h3>왜 정복당하지<br>않는가</h3>
+    <p>산맥·사막·해협이 만든 천연 요새</p>
+  </div>
+
+  <div class="group-card" onclick="showGroup('b')">
+    <div class="gc-badge" style="background:var(--red)">B</div>
+    <span class="gc-role">IRAN'S LOGIC</span>
+    <h3>왜 항복하지<br>않는가</h3>
+    <p>혁명 체제·시아파 서사·비대칭 전략</p>
+  </div>
+
+  <div class="group-card" onclick="showGroup('c')">
+    <div class="gc-badge" style="background:var(--blue)">C</div>
+    <span class="gc-role">US MOTIVES</span>
+    <h3>왜 미국은<br>공격하는가</h3>
+    <p>IMEC·핵 명분·중국 견제·정권 교체</p>
+  </div>
+
+  <div class="group-card" onclick="showGroup('d')">
+    <div class="gc-badge" style="background:var(--orange)">D</div>
+    <span class="gc-role">PROXY WARS</span>
+    <h3>시아파 초승달과<br>대리전</h3>
+    <p>헤즈볼라·후티·PMF — 5개 전선의 구조</p>
+  </div>
+
+  <div class="group-card full-width" onclick="showGroup('e')">
+    <div class="gc-badge" style="background:var(--purple)">E</div>
+    <span class="gc-role">ECONOMY & SANCTIONS</span>
+    <h3>제재는 정말 효과가 있는가</h3>
+    <p>그림자 함대·CIPS·중국 생명줄 — 제재 우회의 경제학</p>
+  </div>
+
+</div>
+
+<div class="cards-label" style="margin-top:8px">④ 종합 토론</div>
+<div style="max-width:640px;margin:0 auto;padding:0 20px 40px">
+  <div class="group-card full-width" onclick="showGroup('synthesis')" style="border-color:var(--accent);background:linear-gradient(135deg,var(--surface),var(--surface2))">
+    <div class="gc-badge" style="background:var(--accent)">∑</div>
+    <span class="gc-role">SYNTHESIS · IR THEORY</span>
+    <h3>다섯 시선을 하나로 — 거대 서사 만들기</h3>
+    <p>모둠 발표 종합 → 현실주의·자유주의·구성주의 렌즈로 재해석</p>
+  </div>
+</div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- GROUP A -->
+<!-- ═══════════════════════════════════ -->
+<div class="view" id="group-a">
+<div class="gv-top"><div class="gv-top-inner">
+  <button class="back-btn" onclick="goHome()">← 돌아가기</button>
+  <span class="gv-title" style="color:var(--green)">A · 지리·전략</span>
+</div></div>
+<div class="gv-content">
+
+<div class="source-guide">
+  <strong>원자료 안내 — 아틀라스 PDF</strong>
+  <p>▸ <strong>02</strong> 지형: 자그로스·엘부르즈·사막<br>▸ <strong>02+</strong> 핵심 지역(후제스탄·호르무즈)<br>▸ <strong>02++</strong> 기후·물 위기<br>▸ <strong>02+++</strong> 사막과 전략적 종심</p>
+</div>
+<div class="lexicon">
+  <span class="lexicon-title">원문에서 만날 단어들 — 의미보다 긴장을 잡아라</span>
+  <div class="lex-list">
+    <div class="lex-item"><span class="lex-word">천연 요새</span><span class="lex-prompt">요새는 자연이 만드는가, 인간의 해석이 만드는가?</span></div>
+    <div class="lex-item"><span class="lex-word">종심</span><span class="lex-prompt">깊이는 거리(km)인가, 시간(일)인가, 의지인가?</span></div>
+    <div class="lex-item"><span class="lex-word">초크포인트</span><span class="lex-prompt">길을 막는 쪽이 강자인가, 길에 의존하는 쪽이 강자인가?</span></div>
+    <div class="lex-item"><span class="lex-word">지리적 운명</span><span class="lex-prompt">운명은 '정해진 것'인가, '반복되는 선택'인가?</span></div>
+    <div class="lex-item"><span class="lex-word">자원의 저주</span><span class="lex-prompt">가진 것이 많으면 왜 약해질 수 있는가?</span></div>
+  </div>
+</div>
+<div class="reading-lens">
+  <h4>읽기 렌즈</h4>
+  <p>▸ 지도에서 산맥 위치·높이를 확인. 적군이 어디서 막히나?<br>▸ 수치(km, m, ℃, 배럴)에 밑줄. 토의 때 근거로 쓸 것<br>▸ "이 지형이 없었다면?" 반대로 생각해보라</p>
+</div>
+
+<div class="section-label">핵심 정보</div>
+<div class="ctx">
+  <h4>이란의 지리적 조건</h4>
+  <ul>
+    <li><strong>면적 164.8만 km²</strong> (한반도 7.5배) — 세계 17위, 중동 최대</li>
+    <li><strong>자그로스 산맥 1,600km</strong> — 서쪽 천연 방벽. 최고봉 4,409m. 이란-이라크 전쟁 8년 돌파 실패</li>
+    <li><strong>엘부르즈 5,671m</strong> — 북쪽 방벽, 테헤란 보호</li>
+    <li><strong>카비르+루트 사막</strong> — 루트 70.7℃. 동부 진군 불가</li>
+    <li><strong><span class="gt" onclick="gt('hormuz')">호르무즈 해협</span></strong> — 세계 원유 20% 통과. 이란이 한쪽 해안 장악</li>
+  </ul>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-value">9,300만</div><div class="stat-label">인구</div></div>
+    <div class="stat-item"><div class="stat-value">석유 3위</div><div class="stat-label">2,086억 배럴</div></div>
+    <div class="stat-item"><div class="stat-value">가스 2위</div><div class="stat-label">34조 m³</div></div>
+    <div class="stat-item"><div class="stat-value">360°</div><div class="stat-label">천연 요새</div></div>
+  </div>
+</div>
+<div class="concept">
+  <strong><span class="gt" onclick="gt('strategic-depth')">전략적 종심</span>(Strategic Depth)</strong>
+  <p>적의 공격을 흡수할 수 있는 영토의 깊이. 산맥·사막·면적 3가지를 모두 가진 이란은 역사상 완전히 정복당한 적이 거의 없다.</p>
+  <div class="concept-ext">
+    <span class="concept-ext-label">이 개념을 흔들어봐라</span>
+    <div class="concept-ext-grid">
+      <div class="concept-ext-item"><b>🪞 한국이라면?</b>서울에서 DMZ까지 40km. 우리의 '종심'은 몇 분짜리인가?</div>
+      <div class="concept-ext-item"><b>⚠️ 허점은?</b>러시아도 종심이 깊다. 그런데 왜 우크라이나에서 고전하는가?</div>
+      <div class="concept-ext-item"><b>🔄 반대 사례는?</b>이스라엘은 종심이 0에 가깝다. 어떻게 생존하는가?</div>
+    </div>
+  </div>
+</div>
+
+<div class="deep-read">
+  <span class="deep-read-tag">깊게 읽기 — 원문의 이 주장</span>
+  <div class="deep-read-quote">이란은 360° 천연 요새다. 그래서 정복당한 적이 거의 없다.</div>
+  <ul class="deep-read-qs">
+    <li>이 문장에서 '천연'은 무엇을 가리는가? 도로·인구·경제가 '없는 곳'을 요새라 부르는 것은 아닌가?</li>
+    <li>'요새'는 외적을 막지만 내부도 가둔다. 이 지형이 이란을 보호하는 대가로 무엇을 가두었는가?</li>
+    <li>아프가니스탄도 산악 국가다. 왜 아프간은 '실패 국가'라 부르고, 이란은 '요새'라 부르는가? 부르는 쪽은 누구인가?</li>
+  </ul>
+</div>
+
+<div class="section-label">토의 질문</div>
+<div class="qc core"><div class="qn">Q1</div><div class="qt">이란의 지형이 전쟁에서 어떤 역할을 하는가? 자그로스와 사막이 없었다면?</div><div class="qh">아프가니스탄(산악)과 이라크(평원) 전쟁 결과를 비교해보라</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 속도</span>지형은 결국 '적이 수도에 도달하는 속도'의 문제다. 이라크 바그다드까지는 3주, 카불까지는 20년이 걸렸다. 이란은 몇 주짜리인가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 보급선</span>공격자 입장에서 산맥을 넘으며 기름·식량·탄약을 어떻게 나르는지 상상해봐. '싸우는 것'과 '가져가는 것'은 다른 문제다.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 3 · 예외</span>이란도 과거엔 정복당했다. 아랍(7세기)·몽골(13세기). 그들은 어떻게 지형을 이겼을까? 지형이 '절대 방어'가 아닌 이유가 거기 있다.</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q2</div><div class="qt">호르무즈 해협은 왜 이란의 '최후의 무기'인가? 봉쇄 시 세계에 어떤 일이?</div><div class="qh">유가 67→111달러. 우회 수송능력은 1/7. 한국도 중동 원유 의존</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 양날의 검</span>호르무즈를 막으면 이란 자신의 원유 수출도 멈춘다. '최후의 무기'인 이유는 "쓰면 자기도 죽는다"이기 때문. 그럼 언제 쓸 수 있나?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 피해자 지도</span>호르무즈 봉쇄로 가장 먼저 고통받는 나라는 미국이 아니라 누구인가? 한국·일본·중국·인도. 이 사실이 '누구를 위한 제재·봉쇄인가'를 묻게 한다.</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q3</div><div class="qt">석유 3위·가스 2위라는 자원은 전쟁의 원인인가, 방어막인가, 둘 다인가?</div></div>
+<div class="qc"><div class="qn">Q4</div><div class="qt">"지리가 국가의 운명을 결정한다" — 이란과 한반도를 비교해서 답하라.</div></div>
+
+</div></div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- GROUP B -->
+<!-- ═══════════════════════════════════ -->
+<div class="view" id="group-b">
+<div class="gv-top"><div class="gv-top-inner">
+  <button class="back-btn" onclick="goHome()">← 돌아가기</button>
+  <span class="gv-title" style="color:var(--red)">B · 이란의 논리</span>
+</div></div>
+<div class="gv-content">
+
+<div class="source-guide">
+  <strong>원자료 안내 — NYT 이란 특집</strong>
+  <p>▸ <strong>특집 01</strong> 왜 이란은 쉽게 항복하지 않는가<br>▸ <strong>특집 03</strong> 오늘의 이란은 어떻게 만들어졌는가<br>▸ 여유 시 특집 04 (지정학적 증폭기)</p>
+</div>
+<div class="lexicon">
+  <span class="lexicon-title">원문에서 만날 단어들 — 의미보다 긴장을 잡아라</span>
+  <div class="lex-list">
+    <div class="lex-item"><span class="lex-word">항복</span><span class="lex-prompt">누구를 위한 항복인가 — 국민, 체제, 지도자 중 누가 항복할 수 없는가?</span></div>
+    <div class="lex-item"><span class="lex-word">비합리</span><span class="lex-prompt">합리의 기준은 누가 정하는가? '비합리'는 이해 부족의 다른 이름일 수 있다</span></div>
+    <div class="lex-item"><span class="lex-word">순교</span><span class="lex-prompt">죽음이 승리라는 생각은 어떤 조건에서 실제로 작동하는가?</span></div>
+    <div class="lex-item"><span class="lex-word">혁명 체제</span><span class="lex-prompt">체제는 40년 동안 어떻게 자기를 '혁명'이라 부를 수 있는가?</span></div>
+    <div class="lex-item"><span class="lex-word">저항</span><span class="lex-prompt">저항에 끝이 있는가, 끝나면 저항이 아닌가?</span></div>
+  </div>
+</div>
+<div class="reading-lens">
+  <h4>읽기 렌즈</h4>
+  <p>▸ <strong>이란 입장에서</strong> 읽어라. 동의할 필요 없음<br>▸ "비합리적"이라 느껴지는 부분 → 왜 그런지 이유를 찾아라<br>▸ 역사적 사건(1953, 이란-이라크전)이 오늘에 어떻게 연결되나 추적</p>
+</div>
+
+<div class="section-label">핵심 정보</div>
+<div class="ctx">
+  <h4>항복 거부의 세 가지 논리</h4>
+  <ul>
+    <li><strong>혁명 체제의 자기 이해</strong> — "외세에 맞서 탄생한 국가". 공격 → "굽히지 않아서 공격받는다" → 강경파 정당성 강화</li>
+    <li><strong><span class="gt" onclick="gt('sunni-shia')">시아파</span> 저항 서사</strong> — <span class="gt" onclick="gt('karbala')">카르발라</span>(680년) 이맘 후세인 순교 = 국가적 기억. 손해가 '저항의 도덕적 증거'로 재해석</li>
+    <li><strong>제도적 회복력</strong> — 최고지도자+<span class="gt" onclick="gt('irgc')">IRGC</span>+<span class="gt" onclick="gt('basij')">바시즈</span>+종교 재단이 위기 때 서로 강화. 하메네이 사후에도 즉각 항전 메시지</li>
+  </ul>
+</div>
+<div class="ctx">
+  <h4>역사적 경험</h4>
+  <ul>
+    <li><strong>2,500년 제국</strong> — "세계사 중심에 서 있었던 문명"이라는 자의식</li>
+    <li><strong><span class="gt" onclick="gt('iran-1953')">1953년 쿠데타</span></strong> — 민주 선출 총리를 CIA+MI6가 축출. "외세가 주권을 빼앗는다"</li>
+    <li><strong><span class="gt" onclick="gt('iran-iraq-war')">이란-이라크전</span>(1980~88)</strong> — 화학무기까지 당하며 홀로 8년. "세계 없이도 싸운다"</li>
+  </ul>
+</div>
+<div class="concept">
+  <strong><span class="gt" onclick="gt('asymmetric')">비대칭 전략</span>(Asymmetric Strategy)</strong>
+  <p>약한 쪽이 다른 방식으로 싸우는 전략. 미사일·드론·해상유격·프록시로 5개 전선 동시 운영. 이기는 게 아니라 상대가 지칠 때까지 버티기.</p>
+  <div class="concept-ext">
+    <span class="concept-ext-label">이 개념을 흔들어봐라</span>
+    <div class="concept-ext-grid">
+      <div class="concept-ext-item"><b>🪞 한국이라면?</b>북한의 핵·미사일·사이버는 비대칭 전략이다. 누가 누구를 지치게 하고 있나?</div>
+      <div class="concept-ext-item"><b>⚠️ 허점은?</b>'지치게 하기'는 상대가 '지치는 쪽'일 때만 작동한다. 지치지 않는 상대는?</div>
+      <div class="concept-ext-item"><b>🔄 반대 사례는?</b>베트남은 미국을 지치게 해서 이겼다. 이란도 그럴까, 조건이 이미 다른가?</div>
+    </div>
+  </div>
+</div>
+
+<div class="deep-read">
+  <span class="deep-read-tag">깊게 읽기 — 원문의 이 주장</span>
+  <div class="deep-read-quote">굽히지 않아서 공격받는다 → 굽히면 죽는다 → 그러므로 더 굽히지 않는다.</div>
+  <ul class="deep-read-qs">
+    <li>이 논리는 어디서 시작되었는가? 첫 번째 '굽히지 않음'은 자발적 선택이었나, 강요된 것이었나?</li>
+    <li>이 논리가 '자기충족적 예언(self-fulfilling prophecy)'이 되는 이유는? 외부가 이 논리를 깨려면 무엇을 해야 하는가?</li>
+    <li>외부에서는 '비합리'로 보이지만 내부에서는 '생존 공식'이다. 내·외부 시선이 갈리는 다른 예(북한, 쿠바)를 떠올려보라.</li>
+  </ul>
+</div>
+
+<div class="section-label">토의 질문</div>
+<div class="qc core"><div class="qn">Q1</div><div class="qt">해군 92% 파괴, 지도자 사망에도 항복 거부. '비합리적'인가, 그들 나름 '합리적'인가?</div><div class="qh">"합리성"의 기준이 누구의 것인지 생각하라</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 목적의 재정의</span>"합리"를 사전에서 찾지 말고 "무엇을 최대화하려는가"로 바꿔봐. 이란이 최대화하려는 것은 '국민 후생'인가 '체제 생존'인가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 분리 시나리오</span>체제 생존과 국민 후생이 충돌할 때, 지도부는 어느 쪽을 포기할까? 그 선택이 '합리'라면, 누구의 합리인가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 3 · 과정 vs 결과</span>합리성은 '결과'가 아니라 '목표를 이루는 가장 효율적인 경로 선택'이다. 이 기준으로 이란의 선택은 비효율인가, 최적인가?</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q2</div><div class="qt">1953년 쿠데타와 이란-이라크전 경험이 오늘 행동에 어떤 영향? 과거 기억이 정책을 결정하는 건 바람직한가?</div><div class="qh">한국의 식민지배·전쟁 경험도 외교에 영향을 준다. 비교해보라</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 기억의 선택성</span>국가는 모든 과거를 기억하지 않는다. '기억하는 과거'와 '잊은 과거'를 구분해봐. 무엇이 선택되었나?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 기억의 쓸모</span>지도부에게 '1953년 쿠데타' 기억은 어떤 쓸모가 있나? (힌트: 내부 결속, 정당화, 교육) 쓸모가 있는 한 기억은 유지된다.</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q3</div><div class="qt">외부 공격이 내부 결속을 강화하는 '랠리 효과'가 작동하는가? 전쟁을 길게 만드나?</div></div>
+<div class="qc"><div class="qn">Q4</div><div class="qt">이란 외교 자문관이라면? 항전 / 조건부 협상 / 전면 항복 중 선택하고 이유를 말하라.</div></div>
+
+</div></div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- GROUP C -->
+<!-- ═══════════════════════════════════ -->
+<div class="view" id="group-c">
+<div class="gv-top"><div class="gv-top-inner">
+  <button class="back-btn" onclick="goHome()">← 돌아가기</button>
+  <span class="gv-title" style="color:var(--blue)">C · 미국의 동기</span>
+</div></div>
+<div class="gv-content">
+
+<div class="source-guide">
+  <strong>원자료 안내 — 통합특집 전반부</strong>
+  <p>▸ <strong>요인 1</strong> IMEC 경제회랑<br>▸ <strong>요인 2</strong> 핵이라는 명분의 해부<br>▸ <strong>요인 4</strong> 중국 견제<br>▸ 여유 시 요인 3(정권교체), 5(대리세력)</p>
+</div>
+<div class="lexicon">
+  <span class="lexicon-title">원문에서 만날 단어들 — 의미보다 긴장을 잡아라</span>
+  <div class="lex-list">
+    <div class="lex-item"><span class="lex-word">명분</span><span class="lex-prompt">명분(말하는 이유)과 동기(실제 이유)의 간격은 정책의 본질이다</span></div>
+    <div class="lex-item"><span class="lex-word">패권</span><span class="lex-prompt">패권은 차지하는 '자리'인가, 유지하는 '관계'인가?</span></div>
+    <div class="lex-item"><span class="lex-word">견제</span><span class="lex-prompt">견제는 우월의 표시인가, 두려움의 표시인가?</span></div>
+    <div class="lex-item"><span class="lex-word">정권 교체</span><span class="lex-prompt">교체된 정권은 '누구의 것'이 되는가? 이라크에서 무슨 일이 있었나?</span></div>
+    <div class="lex-item"><span class="lex-word">국가이익</span><span class="lex-prompt">'국익'은 단일한가? 누구의 이익이 국익이 되는가?</span></div>
+  </div>
+</div>
+<div class="reading-lens">
+  <h4>읽기 렌즈</h4>
+  <p>▸ "공식 이유"와 "실제 이유"를 <strong>구분</strong>하며 읽어라<br>▸ 각 요인이 <strong>없었다면</strong> 전쟁이 일어났을까?<br>▸ 2003년 이라크 전쟁과의 유사점·차이점에 주목</p>
+</div>
+
+<div class="section-label">핵심 정보</div>
+<div class="ctx">
+  <h4>미국의 5대 공격 동기</h4>
+  <ul>
+    <li><strong>① <span class="gt" onclick="gt('imec')">IMEC</span></strong> — 인도→사우디→이스라엘→유럽 물류 루트. 중국 일대일로 대항. 이란이 정중앙</li>
+    <li><strong>② 핵 명분</strong> — 고농축은 사실이나, <span class="gt" onclick="gt('iaea')">IAEA</span> "핵무기 프로그램 보이지 않는다" 발표. 이라크 <span class="gt" onclick="gt('wmd')">WMD</span> 반복?</li>
+    <li><strong>③ 정권 교체</strong> — 1953년 이래 체제 변환 시도. 친서방 정권 = 중동 판도 변화</li>
+    <li><strong>④ 중국 견제</strong> — 이란 원유 90%+가 중국행. 이란 약화 = 중국 에너지 안보 흔들림</li>
+    <li><strong>⑤ 대리세력</strong> — 헤즈볼라·후티·PMF 뿌리 제거</li>
+  </ul>
+</div>
+<div class="vs-box">
+  <div class="vs-side left"><h5>표면적 이유</h5><p>핵 위협, 중동 안정, 동맹 보호, 테러 척결</p></div>
+  <div class="vs-side right"><h5>구조적 이유</h5><p>IMEC 확보, 중국 견제, 친서방 정권, 석유 패권</p></div>
+</div>
+<div class="concept">
+  <strong>전쟁의 명분(Casus Belli)과 실제 동기</strong>
+  <p>공식 이유와 구조적 동기가 다른 경우가 많다. 2003년 이라크: 명분=WMD, 전후 미발견. 명분과 동기를 구분하는 것이 국제정치 분석의 핵심.</p>
+  <div class="concept-ext">
+    <span class="concept-ext-label">이 개념을 흔들어봐라</span>
+    <div class="concept-ext-grid">
+      <div class="concept-ext-item"><b>🪞 한국이라면?</b>한국의 베트남·이라크 파병 때 내세운 '명분'과 '실제 동기'는 같았나?</div>
+      <div class="concept-ext-item"><b>⚠️ 허점은?</b>명분을 '거짓'으로만 보는 것도 오류다. 명분과 동기가 일치할 수도 있지 않을까?</div>
+      <div class="concept-ext-item"><b>🔄 반대 사례는?</b>명분 그대로 전쟁한 사례(2차대전 연합국)? 조건은 무엇이 달랐나?</div>
+    </div>
+  </div>
+</div>
+
+<div class="deep-read">
+  <span class="deep-read-tag">깊게 읽기 — 원문의 이 주장</span>
+  <div class="deep-read-quote">IAEA는 핵무기 프로그램이 보이지 않는다고 한다. 그런데 전쟁은 진행된다.</div>
+  <ul class="deep-read-qs">
+    <li>증거가 없는데도 전쟁이 진행된다면, '진짜 이유'는 어디에 숨어 있는가? 어디를 봐야 찾을 수 있는가?</li>
+    <li>2003년 이라크에서 WMD가 없었던 것은 '정보 실수'였나, '명분을 위해 쓰인 장치'였나? 둘의 차이는?</li>
+    <li>정책 결정자 입장에서 '증거'와 '기회'가 충돌할 때 무엇을 우선하는가? 그 선택이 반복되는 이유는?</li>
+  </ul>
+</div>
+
+<div class="section-label">토의 질문</div>
+<div class="qc core"><div class="qn">Q1</div><div class="qt">5대 동기 중 가장 결정적인 것은? "이것이 없었다면 전쟁 없었을 것" — 하나를 골라 논증하라.</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 제거 테스트</span>동기를 하나씩 '지워봐라'. 어느 동기가 사라져도 전쟁이 계속되고, 어느 동기가 사라지면 전쟁이 멈추는가? 멈추게 하는 게 '결정적'이다.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 필요 vs 충분</span>결정적 동기는 "없으면 안 되는" 동기(필요조건)다. "있으면 좋은" 동기(충분조건)와 구분해봐.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 3 · 이익집단 지도</span>정책은 한 사람이 아니라 '연합'으로 결정된다. 5개 동기 뒤에는 어떤 집단이 있나? (군수·에너지·이스라엘 로비·중국 견제파) 가장 '힘센' 집단의 동기가 결정적이다.</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q2</div><div class="qt">IAEA "핵무기 프로그램 없음" 발표에도 전쟁 진행. 이라크 전쟁 반복인가, 다른 상황인가?</div><div class="qh">이란은 실제 고농축+미사일 보유. 이라크와의 차이도 생각</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 같은 점</span>명분(핵)과 실제 진행(공격) 사이의 간격. 증거 부족을 '충분한 근거'로 삼는 논리 구조는 동일한가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 다른 점</span>이라크는 WMD가 '없었다'. 이란은 고농축 '있다'. 그런데 핵무기는 '아직 없다'. 이 중간지대가 명분을 더 유리하게/불리하게 만드는가?</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q3</div><div class="qt">이란 전쟁 = 미국 vs 중국 경쟁의 일부? 이란 원유 90%가 중국행이라는 사실이 전쟁 원인?</div></div>
+<div class="qc"><div class="qn">Q4</div><div class="qt">미국 국가안보보좌관이라면 전쟁 목표를 어디까지? 핵시설 파괴? 정권 교체? 어디서 멈출 것인가?</div></div>
+
+</div></div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- GROUP D -->
+<!-- ═══════════════════════════════════ -->
+<div class="view" id="group-d">
+<div class="gv-top"><div class="gv-top-inner">
+  <button class="back-btn" onclick="goHome()">← 돌아가기</button>
+  <span class="gv-title" style="color:var(--orange)">D · 종파·대리전</span>
+</div></div>
+<div class="gv-content">
+
+<div class="source-guide">
+  <strong>원자료 안내 — 아틀라스 PDF</strong>
+  <p>▸ <strong>04</strong> 시아파 vs 수니파 — 종파 분포·초승달<br>▸ <strong>04+</strong> 종파 갈등이 만든 전쟁틀 — 이란-이스라엘 보복순환, 5개 전장<br>▸ 여유 시 07 (이란-이라크전쟁)</p>
+</div>
+<div class="lexicon">
+  <span class="lexicon-title">원문에서 만날 단어들 — 의미보다 긴장을 잡아라</span>
+  <div class="lex-list">
+    <div class="lex-item"><span class="lex-word">종파</span><span class="lex-prompt">종파는 신앙인가, 정치인가, 정체성인가? 세 가지가 언제부터 섞였나?</span></div>
+    <div class="lex-item"><span class="lex-word">프록시</span><span class="lex-prompt">대리는 도구인가 파트너인가? 헤즈볼라는 이란을 '따르는가', '이용하는가'?</span></div>
+    <div class="lex-item"><span class="lex-word">초승달</span><span class="lex-prompt">지도 위의 모양이 전략이 될 때, 누가 먼저 그 이름을 붙였나? (힌트: 2004, 요르단)</span></div>
+    <div class="lex-item"><span class="lex-word">보복 순환</span><span class="lex-prompt">순환의 시작점은 누가 정하는가? '먼저 때린 쪽'을 고르는 권력은 어디에?</span></div>
+    <div class="lex-item"><span class="lex-word">비국가 행위자</span><span class="lex-prompt">국가가 아닌데 군대·영토·세금이 있으면, 그것은 무엇인가?</span></div>
+  </div>
+</div>
+<div class="reading-lens">
+  <h4>읽기 렌즈</h4>
+  <p>▸ 지도에서 <strong>시아파 초승달 라인</strong>을 따라가라. 이란→이라크→시리아→레바논→예멘<br>▸ 각 대리세력(헤즈볼라·후티·PMF)의 <strong>역할과 이란과의 관계</strong>를 구분하라<br>▸ "이란이 직접 싸우지 않는 이유"를 생각하라</p>
+</div>
+
+<div class="section-label">핵심 정보</div>
+<div class="ctx">
+  <h4>시아파 초승달과 프록시 전선</h4>
+  <ul>
+    <li><strong><span class="gt" onclick="gt('shia-crescent')">시아파 초승달</span></strong> — 이란→이라크→시리아→레바논. <span class="gt" onclick="gt('iran-revolution')">1979년 혁명</span> 이후 구축한 영향력 벨트</li>
+    <li><strong><span class="gt" onclick="gt('hezbollah')">헤즈볼라</span></strong> (레바논) — 전투원 10만. IRGC가 창설·지원. 이스라엘 북부 로켓 공격</li>
+    <li><strong><span class="gt" onclick="gt('houthi')">후티</span></strong> (예멘) — 이란의 최신 프록시. 이스라엘에 탄도미사일 발사, 홍해 상선 공격</li>
+    <li><strong><span class="gt" onclick="gt('pmf')">PMF</span></strong> (이라크) — 시아파 민병대 15만. 이란 영향 아래 이라크 정치·군사에 관여</li>
+    <li><strong><span class="gt" onclick="gt('hamas')">하마스</span></strong> (가자) — 수니파이지만 이란 자금·무기 지원. 2023년 10/7 이후 전면전</li>
+  </ul>
+</div>
+<div class="ctx">
+  <h4>이란-이스라엘 보복 순환 (2024~)</h4>
+  <ul>
+    <li><strong>2024.4.1</strong> — 이스라엘, 시리아 주재 이란 영사관 폭격 (IRGC 7명 사망)</li>
+    <li><strong>2024.4.13</strong> — 이란→이스라엘 본토 직접 공격 (드론+미사일 300기, 사상 최초)</li>
+    <li><strong>2024.4.19</strong> — 이스라엘, 이스파한 보복 공습</li>
+    <li><strong>2025</strong> — 미+이스라엘, 이란 핵시설 직접 공격. 사실상 전쟁 개시</li>
+  </ul>
+</div>
+<div class="concept">
+  <strong><span class="gt" onclick="gt('proxy-war')">프록시 전쟁</span>(Proxy War)</strong>
+  <p>강대국이 직접 싸우지 않고 대리 세력을 통해 전쟁을 수행하는 방식. 이란은 직접전이 약하므로 5개 전선의 대리세력을 통해 적을 분산시킨다. 비용은 적고 위험은 낮지만, 통제력도 제한적.</p>
+  <div class="concept-ext">
+    <span class="concept-ext-label">이 개념을 흔들어봐라</span>
+    <div class="concept-ext-grid">
+      <div class="concept-ext-item"><b>🪞 한국이라면?</b>한국전쟁은 미·소·중의 프록시전이었다는 해석이 있다. 우리는 '대리자'였나, '주인공'이었나?</div>
+      <div class="concept-ext-item"><b>⚠️ 허점은?</b>대리자가 언젠가 '주인'을 배신하면? 하마스가 이란 뜻과 다르게 움직인 적은?</div>
+      <div class="concept-ext-item"><b>🔄 반대 사례는?</b>직접 개입으로 성공한 사례가 있나? 없다면, 왜 없을까?</div>
+    </div>
+  </div>
+</div>
+
+<div class="deep-read">
+  <span class="deep-read-tag">깊게 읽기 — 원문의 이 주장</span>
+  <div class="deep-read-quote">이란은 직접 싸우지 않는다. 헤즈볼라·후티·PMF가 대신 싸운다.</div>
+  <ul class="deep-read-qs">
+    <li>"대신"이라는 말은 '이란이 시킨다'는 뜻을 품는다. 정말 그런가, 아니면 각자 이유가 있는데 이란과 '이익이 겹치는 것'인가?</li>
+    <li>"이란이 시킨다"는 프레임은 누구에게 이익인가? 이 프레임이 없으면 이스라엘·미국이 이란을 공격할 명분은 어떻게 되는가?</li>
+    <li>만약 헤즈볼라가 독자적으로 결정한다면, '프록시 전쟁'이라는 단어 자체가 잘못 붙여진 것은 아닌가?</li>
+  </ul>
+</div>
+
+<div class="section-label">토의 질문</div>
+<div class="qc core"><div class="qn">Q1</div><div class="qt">이란은 왜 직접 싸우지 않고 대리세력을 통해 싸우는가? 이 전략의 장점과 약점은?</div><div class="qh">장점: 저비용·분산·부인 가능. 약점: 통제력 한계, 확전 위험</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 능력의 한계</span>이란이 직접 투입할 해군·공군 규모를 떠올려봐. 미 해군의 1/100 수준. 직접전이 '선택'이 아니라 '불가능'일 수도.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 부인 가능성</span>프록시의 진짜 무기는 '우리가 한 게 아님'이다. 이 '부인'이 깨지는 순간, 프록시는 쓸모가 없어진다. 언제 깨지는가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 3 · 충성의 유효기간</span>대리세력은 '영원히 이란 편'이 아니다. 이란이 약해지면 어떻게 될까? 의존 관계는 어느 쪽이 더 필요로 하는가?</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q2</div><div class="qt">시아파 초승달은 이란에게 어떤 의미인가? 종교적 연대인가, 전략적 도구인가, 둘 다인가?</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 종파의 용도</span>하마스는 수니파인데 이란이 지원한다. 이 사실은 '시아파 연대'라는 설명을 어떻게 흔드는가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 이름 붙이기</span>'초승달'이라는 이름을 누가 왜 붙였는지 떠올려봐(2004, 요르단 국왕). 이름을 붙이는 쪽의 의도가 개념 자체를 만든다.</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q3</div><div class="qt">2024년 이란→이스라엘 직접 공격은 왜 역사적 전환점인가? 대리전→직접전으로 넘어간 이유는?</div><div class="qh">영사관 폭격이 레드라인을 넘었다. 70년 적대관계에서 최초의 직접 교전</div></div>
+<div class="qc"><div class="qn">Q4</div><div class="qt">만약 헤즈볼라·후티가 완전히 제거되면 중동은 안정될까, 아니면 새로운 세력이 등장할까?</div></div>
+
+</div></div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- GROUP E -->
+<!-- ═══════════════════════════════════ -->
+<div class="view" id="group-e">
+<div class="gv-top"><div class="gv-top-inner">
+  <button class="back-btn" onclick="goHome()">← 돌아가기</button>
+  <span class="gv-title" style="color:var(--purple)">E · 경제·제재</span>
+</div></div>
+<div class="gv-content">
+
+<div class="source-guide">
+  <strong>원자료 안내 — 아틀라스 PDF + 통합특집</strong>
+  <p>▸ <strong>아틀라스 03</strong> 산업과 경제 — 제재 속 구조<br>▸ <strong>아틀라스 05+</strong> 제재 회피 — 그림자 함대·Ship-to-Ship<br>▸ <strong>통합특집 요인 4</strong> 중국 견제</p>
+</div>
+<div class="lexicon">
+  <span class="lexicon-title">원문에서 만날 단어들 — 의미보다 긴장을 잡아라</span>
+  <div class="lex-list">
+    <div class="lex-item"><span class="lex-word">제재</span><span class="lex-prompt">제재는 처벌인가, 협상 카드인가, 아니면 만성 고통 관리인가?</span></div>
+    <div class="lex-item"><span class="lex-word">우회</span><span class="lex-prompt">우회 경로가 많다는 것은 제재의 실패인가, 제재의 본성인가?</span></div>
+    <div class="lex-item"><span class="lex-word">의존</span><span class="lex-prompt">이란이 중국에 의존하나, 중국이 이란 원유에 의존하나? 양쪽인가?</span></div>
+    <div class="lex-item"><span class="lex-word">생명줄</span><span class="lex-prompt">줄을 잡는 쪽이 강자인가, 잡히는 쪽이 강자인가?</span></div>
+    <div class="lex-item"><span class="lex-word">역설</span><span class="lex-prompt">의도와 결과가 반대가 될 때, 정책은 수정되는가 강화되는가?</span></div>
+  </div>
+</div>
+<div class="reading-lens">
+  <h4>읽기 렌즈</h4>
+  <p>▸ <strong>제재의 의도</strong>(이란 고립)와 <strong>실제 결과</strong>(중국 의존 심화)를 비교하라<br>▸ 그림자 함대·CIPS 등 <strong>우회 경로</strong>에 주목하라<br>▸ "제재가 정말 효과가 있는가?"를 데이터로 판단하라</p>
+</div>
+
+<div class="section-label">핵심 정보</div>
+<div class="ctx">
+  <h4>제재의 현실</h4>
+  <ul>
+    <li><strong>GDP 3,880억 달러</strong> — 중동 중위권. 산업 35%, 서비스 54%, 농업 11%</li>
+    <li><strong>청년 실업 25%+</strong> — 경제 취약성 지표. 인플레이션 45%+</li>
+    <li><strong>자동차 산업 중동 1위</strong> (170만대/년) — 그러나 기술 제재로 품질은 20년 전 수준</li>
+    <li><strong><span class="gt" onclick="gt('swift-cips')">SWIFT</span> 차단</strong> — 서방 금융망에서 퇴출. 그러나 중국 CIPS/SPFS로 우회</li>
+  </ul>
+</div>
+<div class="ctx">
+  <h4>제재 우회 메커니즘</h4>
+  <ul>
+    <li><strong><span class="gt" onclick="gt('shadow-fleet')">그림자 함대</span> 150+척</strong> — 신분 위장 유조선. 선적 기록 조작으로 제재 회피</li>
+    <li><strong>Ship-to-Ship 중계</strong> — 호르무즈→오만→말라카→중국 경유. 해상에서 유류 이동</li>
+    <li><strong>중국 의존도 90%+</strong> — 이란 원유 수입의 대부분이 중국. 위안화 결제</li>
+    <li><strong>경제 타격 -30% GDP</strong> — 2018년 이후 누적. 그러나 중국 생명줄로 체제 유지</li>
+  </ul>
+</div>
+<div class="concept">
+  <strong><span class="gt" onclick="gt('sanctions-paradox')">제재의 역설</span>(Sanctions Paradox)</strong>
+  <p>제재의 목적은 이란을 고립시키는 것이었다. 그러나 결과적으로 이란을 중국에 묶어버렸다. 이란 경제의 생명줄이 베이징 손에 있다. 제재가 이란을 약화시켰지만, 동시에 미국이 원하지 않는 중-이 동맹을 강화시킨 셈.</p>
+  <div class="concept-ext">
+    <span class="concept-ext-label">이 개념을 흔들어봐라</span>
+    <div class="concept-ext-grid">
+      <div class="concept-ext-item"><b>🪞 한국이라면?</b>대북 제재도 '북한을 중국에 묶는' 역설을 만들었나? 우리는 이 결과를 원했나?</div>
+      <div class="concept-ext-item"><b>⚠️ 허점은?</b>제재를 풀면 이란이 착해지나? '역설' 논리만 보면 제재 해제가 답인 것 같지만, 정말?</div>
+      <div class="concept-ext-item"><b>🔄 반대 사례는?</b>제재가 성공한 사례(남아공 아파르트헤이트)가 있다. 그때와 지금은 무엇이 다른가?</div>
+    </div>
+  </div>
+</div>
+
+<div class="deep-read">
+  <span class="deep-read-tag">깊게 읽기 — 원문의 이 주장</span>
+  <div class="deep-read-quote">제재는 이란을 약화시켰지만, 동시에 이란을 중국에 묶었다.</div>
+  <ul class="deep-read-qs">
+    <li>제재 설계자들은 이 결과를 '예측 못한 것'인가, '수용한 것'인가? 예측했다면 왜 멈추지 않았을까?</li>
+    <li>이 결과가 미국에게 '실패'라면, 왜 제재를 계속하는가? 계속하는 이유에 '진짜 목표'가 있다.</li>
+    <li>'독자적 이란' vs '중국에 묶인 이란' — 미국에게 어느 쪽이 더 위협적인가? 단순하지 않은 이유는?</li>
+  </ul>
+</div>
+
+<div class="section-label">토의 질문</div>
+<div class="qc core"><div class="qn">Q1</div><div class="qt">제재는 이란을 약화시켰는가, 아니면 오히려 중국과의 결속을 강화시켰는가? 제재는 '성공'인가 '실패'인가?</div><div class="qh">GDP -30% vs 중국 의존 90%+. 양면을 모두 보라</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 기준 설정</span>'성공'과 '실패'의 기준을 누가 정했는지 먼저 물어봐. 2018년 미국과 2026년 미국은 같은 기준인가?</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 목표의 다층성</span>제재의 목표가 '체제 교체'였나, '핵 프로그램 지연'이었나, '협상 압박'이었나? 목표마다 평가가 다르다.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 3 · 부산물 수용</span>결과가 목표와 달라도 제재를 계속한다면, '부산물'도 수용 가능한 결과였을 수 있다. 미국은 무엇을 포기했고 무엇을 얻었나?</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q2</div><div class="qt">그림자 함대 150척이 제재를 우회하고 있다. 왜 미국은 이를 완전히 막지 못하는가?</div><div class="qh">중국이 최대 수입국. 중국까지 제재하면 미·중 경제전쟁으로 확대</div>
+  <details class="hint-stack"><summary>막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 확전의 비용</span>중국 선박까지 제재하면 미·중 경제 전쟁이다. 세계 경제 전체가 흔들린다. '막고 싶은가'와 '막을 수 있는가'는 다른 질문이다.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 적당한 실패</span>미국이 '완전히 막지 못하는 것'을 실제로는 '적당히 용인하는 것'일 수도 있다. 왜 그게 이익일까?</div>
+  </div></details>
+</div>
+<div class="qc"><div class="qn">Q3</div><div class="qt">이란 청년 실업 25%, 인플레 45%. 이 경제적 고통은 체제 변화로 이어질까, 아니면 오히려 반미 감정을 키울까?</div></div>
+<div class="qc"><div class="qn">Q4</div><div class="qt">한국도 북한 제재에 참여하고 있다. 이란 사례를 보면, 경제 제재는 효과적인 외교 도구인가?</div></div>
+
+</div></div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- SYNTHESIS VIEW -->
+<!-- ═══════════════════════════════════ -->
+<div class="view" id="group-synthesis">
+<div class="gv-top"><div class="gv-top-inner">
+  <button class="back-btn" onclick="goHome()">← 돌아가기</button>
+  <span class="gv-title" style="color:var(--accent)">∑ · 종합 토론</span>
+</div></div>
+<div class="gv-content">
+
+<div class="briefing" style="margin-bottom:20px">
+  <strong>종합 토론 가이드</strong>
+  <p>각 모둠의 발표를 듣고, 다섯 관점을 하나의 거대 서사로 엮어라. 그리고 국제정치 3대 이론의 렌즈로 이 전쟁을 재해석하라.</p>
+</div>
+
+<div class="lexicon">
+  <span class="lexicon-title">종합할 때 만날 단어들 — 의미보다 긴장을 잡아라</span>
+  <div class="lex-list">
+    <div class="lex-item"><span class="lex-word">인과</span><span class="lex-prompt">원인이 여러 개일 때, '첫 번째 원인'을 고르는 기준은 누가 정하는가?</span></div>
+    <div class="lex-item"><span class="lex-word">관점</span><span class="lex-prompt">관점은 진실을 '가리는가' 아니면 '만드는가'?</span></div>
+    <div class="lex-item"><span class="lex-word">이론</span><span class="lex-prompt">이론은 설명인가, 예측인가, 규정인가? 세 가지가 어떻게 다른가?</span></div>
+    <div class="lex-item"><span class="lex-word">렌즈</span><span class="lex-prompt">렌즈를 바꾸면 사실이 바뀌는가, 해석이 바뀌는가, 둘 다인가?</span></div>
+  </div>
+</div>
+
+<div class="deep-read">
+  <span class="deep-read-tag">깊게 읽기 — 종합의 함정</span>
+  <div class="deep-read-quote">같은 전쟁을 세 이론이 다르게 설명한다. 어느 이론이 '맞는' 것인가?</div>
+  <ul class="deep-read-qs">
+    <li>각 이론은 무엇을 '보이게' 하고 무엇을 '가리게' 하는가? 이론은 빛이자 그림자다.</li>
+    <li>한 전쟁이 세 이론을 '동시에' 만족시킬 수 있는가? 그렇다면 '선택'은 왜 필요한가?</li>
+    <li>우리가 특정 이론을 고를 때, 우리는 이미 현실을 '자른 것'이다. 이 자르기에 어떤 정치성이 숨어 있는가?</li>
+  </ul>
+</div>
+
+<div class="section-label">STEP 1 — 모둠 발표 종합</div>
+<p style="font-size:.82rem;color:var(--sub);margin-bottom:14px;line-height:1.8">각 모둠 발표를 들으면서 핵심 주장을 메모하라. 빈칸을 채우면 이 전쟁의 전체 구조가 보인다.</p>
+
+<div style="display:grid;gap:10px;margin-bottom:20px">
+  <div class="ctx" style="border-left:3px solid var(--green)">
+    <h4 style="color:var(--green)">A 모둠 · 지리·전략</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:6px">이란이 정복당하지 않는 물리적 이유</p>
+    
+  </div>
+  <div class="ctx" style="border-left:3px solid var(--red)">
+    <h4 style="color:var(--red)">B 모둠 · 이란의 논리</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:6px">항복을 거부하는 정체성의 논리</p>
+    
+  </div>
+  <div class="ctx" style="border-left:3px solid var(--blue)">
+    <h4 style="color:var(--blue)">C 모둠 · 미국의 동기</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:6px">전쟁을 시작한 전략적 이해관계</p>
+    
+  </div>
+  <div class="ctx" style="border-left:3px solid var(--orange)">
+    <h4 style="color:var(--orange)">D 모둠 · 종파·대리전</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:6px">전쟁을 확산시키는 프록시 네트워크</p>
+    
+  </div>
+  <div class="ctx" style="border-left:3px solid var(--purple)">
+    <h4 style="color:var(--purple)">E 모둠 · 경제·제재</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:6px">제재와 우회의 경제학</p>
+    
+  </div>
+</div>
+
+<div class="concept" style="margin-bottom:20px">
+  <strong>거대 서사 만들기</strong>
+  <p>5개 주장을 인과 관계로 연결하라. "A이기 때문에 B이고, B이기 때문에 C이다" — 이 전쟁은 왜 시작되었고, 왜 끝나지 않으며, 어디로 가는가?</p>
+  <details class="hint-stack"><summary>엮는 법이 막혔다면 — 다른 각도</summary><div class="hint-stack-body">
+    <div class="hint-step"><span class="hint-step-num">관점 1 · 반복되는 단어</span>5개 모둠 발표에서 '반복되는 단어'를 찾아봐. 여러 모둠이 같은 단어를 쓴다면, 그 단어가 이 전쟁의 중심이다.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 2 · 시간 순서</span>무엇이 먼저 일어나서 무엇을 가능하게 했나? 지리(A) → 역사(B) → 체제(B) → 제재(E) → 전쟁(C,D) 같은 순서를 상상해봐.</div>
+    <div class="hint-step"><span class="hint-step-num">관점 3 · 충돌 지점</span>모둠들이 '다르게' 말하는 지점을 찾아봐. 충돌이 있는 곳에 진짜 질문이 있다. A 모둠과 C 모둠이 같은 현상을 설명하는데 결론이 다르다면, 그 이유는?</div>
+  </div></details>
+</div>
+
+<div class="memo" style="margin-bottom:24px">
+  <h4>나의 거대 서사 — 이 전쟁의 전체 구조</h4>
+  
+  
+  
+</div>
+
+<div class="section-label">STEP 2 — 국제정치 이론으로 재해석</div>
+<p style="font-size:.82rem;color:var(--sub);margin-bottom:14px;line-height:1.8">같은 전쟁도 어떤 렌즈로 보느냐에 따라 해석이 달라진다. 세 이론의 핵심을 읽고, 각각의 관점에서 이 전쟁을 설명하라.</p>
+
+<div style="display:grid;gap:12px;margin-bottom:20px">
+
+  <div class="ctx" style="border:2px solid var(--red);border-left:5px solid var(--red)">
+    <h4 style="color:var(--red);font-size:.7rem;letter-spacing:.12em">현실주의 REALISM</h4>
+    <div style="font-family:var(--fs);font-size:.84rem;color:var(--text);line-height:1.85;margin:8px 0 12px">
+      <p><strong>핵심 전제:</strong> 국제사회는 무정부 상태다. 국가 위에 경찰은 없다. 생존을 위해 힘(power)을 추구한다.</p>
+      <p style="margin-top:6px"><strong>핵심 개념:</strong> 세력균형(Balance of Power), 안보 딜레마, 국가이익, 자조(Self-help)</p>
+      <p style="margin-top:6px"><strong>이 전쟁을 이렇게 본다:</strong> 미국은 패권 유지를 위해, 이란은 생존을 위해 싸운다. 도덕·이념은 핑계일 뿐, 본질은 힘의 경쟁이다.</p>
+    </div>
+    <div class="concept-ext" style="margin-top:4px;border-top-color:rgba(192,57,43,.4)">
+      <span class="concept-ext-label">이 렌즈를 흔들어봐라</span>
+      <div class="concept-ext-grid">
+        <div class="concept-ext-item" style="border-left-color:var(--red);background:rgba(192,57,43,.05)"><b>🪞 한국이라면?</b>한반도의 '힘의 균형'은 누구와 누구 사이인가? 한국은 균형자인가, 저울 위에 있나?</div>
+        <div class="concept-ext-item" style="border-left-color:var(--red);background:rgba(192,57,43,.05)"><b>⚠️ 허점은?</b>현실주의가 설명하지 못하는 이란 행동은? (예: 순교 서사, 카르발라)</div>
+        <div class="concept-ext-item" style="border-left-color:var(--red);background:rgba(192,57,43,.05)"><b>🔄 반대 사례는?</b>힘이 약한데도 굽히지 않는 국가(북한, 쿠바)를 현실주의는 어떻게 설명하나?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctx" style="border:2px solid var(--blue);border-left:5px solid var(--blue)">
+    <h4 style="color:var(--blue);font-size:.7rem;letter-spacing:.12em">자유주의 LIBERALISM</h4>
+    <div style="font-family:var(--fs);font-size:.84rem;color:var(--text);line-height:1.85;margin:8px 0 12px">
+      <p><strong>핵심 전제:</strong> 국제기구·무역·민주주의가 협력을 가능하게 한다. 전쟁은 제도의 실패다.</p>
+      <p style="margin-top:6px"><strong>핵심 개념:</strong> 국제제도, 상호의존, 민주평화론, 집단안보</p>
+      <p style="margin-top:6px"><strong>이 전쟁을 이렇게 본다:</strong> IAEA 사찰 실패, UN 안보리 마비, 제재(제도적 도구)의 한계가 전쟁을 막지 못했다. 제도가 작동했다면 외교적 해결이 가능했을까?</p>
+    </div>
+    <div class="concept-ext" style="margin-top:4px;border-top-color:rgba(74,144,217,.4)">
+      <span class="concept-ext-label">이 렌즈를 흔들어봐라</span>
+      <div class="concept-ext-grid">
+        <div class="concept-ext-item" style="border-left-color:var(--blue);background:rgba(74,144,217,.05)"><b>🪞 한국이라면?</b>6자회담은 '제도적 해결' 시도였다. 왜 실패했나? 자유주의는 이 실패를 어떻게 해석하나?</div>
+        <div class="concept-ext-item" style="border-left-color:var(--blue);background:rgba(74,144,217,.05)"><b>⚠️ 허점은?</b>국제 제도는 '누가 만들었나'? 만든 쪽에 유리한 제도라면, '제도의 실패'는 누구의 실패인가?</div>
+        <div class="concept-ext-item" style="border-left-color:var(--blue);background:rgba(74,144,217,.05)"><b>🔄 반대 사례는?</b>제도가 성공한 사례(WTO? EU? 기후협정?)는? 조건이 무엇이 달랐나?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctx" style="border:2px solid var(--green);border-left:5px solid var(--green)">
+    <h4 style="color:var(--green);font-size:.7rem;letter-spacing:.12em">구성주의 CONSTRUCTIVISM</h4>
+    <div style="font-family:var(--fs);font-size:.84rem;color:var(--text);line-height:1.85;margin:8px 0 12px">
+      <p><strong>핵심 전제:</strong> 국가의 이익과 정체성은 사회적으로 구성된다. 적과 동맹은 자연이 아니라 인식이 만든다.</p>
+      <p style="margin-top:6px"><strong>핵심 개념:</strong> 정체성, 규범, 문화, 서사(narrative), 사회적 구성</p>
+      <p style="margin-top:6px"><strong>이 전쟁을 이렇게 본다:</strong> 이란의 "저항 서사"(카르발라), 미국의 "자유세계 수호자" 서사가 충돌한다. 1953년 기억, 시아파 정체성이 전쟁 행동을 결정한다.</p>
+    </div>
+    <div class="concept-ext" style="margin-top:4px;border-top-color:rgba(39,174,96,.4)">
+      <span class="concept-ext-label">이 렌즈를 흔들어봐라</span>
+      <div class="concept-ext-grid">
+        <div class="concept-ext-item" style="border-left-color:var(--green);background:rgba(39,174,96,.05)"><b>🪞 한국이라면?</b>한국의 '반일 감정'과 '한미동맹'은 구성주의가 잘 설명한다. 이 서사를 바꿀 수 있나?</div>
+        <div class="concept-ext-item" style="border-left-color:var(--green);background:rgba(39,174,96,.05)"><b>⚠️ 허점은?</b>'서사'가 모든 걸 결정한다면, 무기·지리·경제는 무의미한가? 과도한 해석은 아닌가?</div>
+        <div class="concept-ext-item" style="border-left-color:var(--green);background:rgba(39,174,96,.05)"><b>🔄 반대 사례는?</b>서사를 바꾼 국가(독일 vs 나치 과거, 일본의 평화헌법)? 어떻게 가능했나?</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-label">STEP 3 — 최종 판단</div>
+
+<div class="synth" style="border-width:2px">
+  <h3>나의 최종 해석</h3>
+  
+  
+  
+</div>
+
+
+</div></div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- GLOSSARY FLOATING BUTTON -->
+<!-- ═══════════════════════════════════ -->
+<button class="gloss-btn" onclick="openGlossary()" title="용어사전">辞</button>
+
+<!-- GLOSSARY OVERLAY & PANEL -->
+<div class="gloss-overlay" id="glossOverlay" onclick="closeGlossary()"></div>
+<div class="gloss-panel" id="glossPanel">
+  <div class="gloss-handle"></div>
+  <div class="gloss-header">
+    <div class="gloss-header-row">
+      <h3>용어사전</h3>
+      <button class="gloss-close" onclick="closeGlossary()">닫기 ×</button>
+    </div>
+    <div class="gloss-search-wrap">
+      <input type="text" class="gloss-search" id="glossSearch" placeholder="용어 검색… (예: 시아파, IRGC, 호르무즈)" oninput="filterGloss(this.value)">
+    </div>
+  </div>
+  <div class="gloss-body" id="glossBody"></div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SCRIPT -->
+<!-- ═══════════════════════════════════ -->
+<script>
+/* ── VIEW SWITCHING ── */
+function showGroup(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('group-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function goHome() {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ── GLOSSARY DATA ── */
+const glossData = {
+  categories: [
+    { tag: '종교·종파', terms: ['sunni-shia','karbala','irgc','basij'] },
+    { tag: '지정학·전략', terms: ['hormuz','strategic-depth','asymmetric','proxy-war','shia-crescent','imec'] },
+    { tag: '대리세력', terms: ['hezbollah','houthi','pmf','hamas'] },
+    { tag: '국제기구·제재', terms: ['iaea','wmd','swift-cips','shadow-fleet','sanctions-paradox'] },
+    { tag: '역사', terms: ['iran-1953','iran-iraq-war','iran-revolution'] }
+  ],
+  terms: {
+    'sunni-shia': {
+      title: '수니파 vs 시아파',
+      en: 'SUNNI vs SHIA',
+      keywords: '수니 시아 순니 종파 이슬람 무함마드 알리 칼리프 sunni shia muslim islam sect 종교',
+      tldr: '이슬람의 두 주요 종파. 632년 예언자 무함마드 사후 "누가 후계자인가"를 둘러싼 분열에서 시작. 1,400년이 지난 오늘 중동 전쟁의 근본 축 중 하나.',
+      sections: [
+        {
+          heading: '분열의 기원 (632년)',
+          content: '<p>632년 무함마드 사망. 후계자(칼리프) 선출 문제로 공동체가 갈라진다.</p><ul><li><strong>수니파(Sunni)</strong> — "공동체 합의로 지도자를 뽑자." 아부 바크르(무함마드의 장인)를 초대 칼리프로 추대. 전체 무슬림의 <strong>85~90%</strong>. 사우디·이집트·터키·인도네시아 등</li><li><strong>시아파(Shia)</strong> — "혈통이 중요하다. 무함마드의 사위 알리가 정당한 후계자." 전체 무슬림의 <strong>10~15%</strong>. 이란(공식 국교)·이라크 남부·바레인·레바논 일부</li></ul><p>이 분열은 단순한 신학 논쟁이 아니라, "정치적 정당성의 원천"에 대한 싸움이었다.</p>'
+        },
+        {
+          heading: '카르발라의 비극 (680년)',
+          type: 'timeline',
+          content: '<div class="tl-item"><span class="tl-year">680년</span><span class="tl-text">알리의 아들 <strong>이맘 후세인</strong>이 72명의 추종자와 함께 카르발라(현 이라크)에서 수니파 우마이야 왕조 수천 군대에 맞서 전멸. 이 사건이 시아파 정체성의 핵심이 된다.</span></div><div class="tl-item"><span class="tl-year">의미</span><span class="tl-text">"불의에 맞서 싸우다 죽는 것이 굴복보다 낫다" — 이것이 시아파 저항 서사의 원형. 이란이 해군 92% 파괴되고도 항복을 거부하는 논리와 직결.</span></div><div class="tl-item"><span class="tl-year">현재</span><span class="tl-text">매년 아슈라(Ashura) 추모 행사에 수천만 명 참가. 국가적 기억으로 재생산.</span></div>'
+        },
+        {
+          heading: '현대 종파 지도',
+          content: '<ul><li><strong>이란</strong> — 시아파 90%+ (국교). 1979년 혁명 이후 "시아파 맹주" 자처</li><li><strong>이라크</strong> — 시아파 60~65%. 그러나 사담 후세인(수니파)이 소수로 지배. 2003년 미군 침공 후 시아파 정권</li><li><strong>사우디아라비아</strong> — 수니파 85%+. 와하비즘(엄격한 수니파). 시아파 15%는 동부 석유 지대에 집중</li><li><strong>바레인</strong> — 시아파 70% 인구를 수니파 왕가가 통치. 2011년 민주화 시위 진압</li><li><strong>레바논</strong> — 시아파·수니파·기독교 혼합. 시아파 헤즈볼라가 최강 무장세력</li><li><strong>예멘</strong> — 자이디 시아파(후티) vs 수니파 정부(사우디 지원)</li></ul>'
+        },
+        {
+          heading: '왜 지금 중요한가',
+          content: '<p>종파 갈등은 순수한 종교 분쟁이 <strong>아니다</strong>. 사우디(수니 맹주) vs 이란(시아 맹주)의 지정학적 패권 경쟁이 종파를 도구로 활용하는 것이다. 시리아 내전, 예멘 전쟁, 이라크 정치, 레바논 위기 — 모두 이 구도 위에서 작동한다.</p><p>이란 전쟁에서 시아파 초승달(이란→이라크→시리아→레바논)이 핵심인 이유: 이란은 이 벨트를 통해 이스라엘 국경까지 영향력을 투사한다.</p>'
+        }
+      ]
+    },
+    'karbala': {
+      keywords: '카르발라 후세인 순교 아슈라 680 karbala hussein ashura 시아파',
+      title: '카르발라 전투',
+      en: 'BATTLE OF KARBALA · 680 CE',
+      tldr: '680년, 이맘 후세인(알리의 아들)이 72명과 함께 우마이야 왕조 수천 군대에 맞서 전사. 시아파 저항 정체성의 원형.',
+      sections: [
+        { heading: '핵심', content: '<p>현 이라크 카르발라에서 벌어진 전투. 후세인은 압도적 열세에도 항복을 거부하고 전멸했다. 이 사건은 시아파에게 "불의에 맞서는 순교"의 원형이 되었다. 이란이 해군이 파괴되고도 항복하지 않는 것은 이 서사의 연장선에 있다.</p><p>매년 이슬람력 1월 10일(아슈라)에 전 세계 시아파가 후세인의 순교를 추모한다. 이란에서는 국가 행사 수준.</p>' }
+      ]
+    },
+    'irgc': {
+      keywords: 'IRGC 혁명수비대 이슬람혁명수비대 쿠드스 코드스 혁명 수비대 군대 irgc quds revolutionary guard 파스다란',
+      title: 'IRGC (이슬람혁명수비대)',
+      en: 'ISLAMIC REVOLUTIONARY GUARD CORPS',
+      tldr: '이란 정규군과 별도로 존재하는 혁명 수호 무장조직. 군사력뿐 아니라 경제·정치 전반을 장악한 이란 최강의 권력 기관.',
+      sections: [
+        { heading: '개요', content: '<p>1979년 이란 혁명 직후 창설. 정규군이 쿠데타를 일으킬 경우를 대비해 혁명 체제를 수호하는 별도 군대로 만들어졌다. 병력 약 19만 명 + 민병대(바시즈) 수백만 명 동원 가능.</p>' },
+        { heading: '역할', content: '<ul><li><strong>군사</strong> — 미사일·드론 프로그램 총괄. 해외 대리세력(쿠드스군) 지휘</li><li><strong>경제</strong> — 건설·석유·통신 등 이란 GDP의 20~40% 추정 장악</li><li><strong>정치</strong> — 최고지도자 직속. 대통령·의회보다 실질적 권한이 클 때도</li></ul><p>쿠드스군(Quds Force)은 IRGC 해외 작전 부대로, 헤즈볼라·후티·PMF를 직접 지원·훈련시킨다.</p>' }
+      ]
+    },
+    'basij': {
+      keywords: '바시지 바시즈 민병대 준군사 자원봉사 basij militia 시위 진압 도덕경찰',
+      title: '바시즈',
+      en: 'BASIJ RESISTANCE FORCE',
+      tldr: '이란의 준군사 자원봉사 민병대. IRGC 산하. 국내 시위 진압, 전시 동원, 사회 감시 역할.',
+      sections: [
+        { heading: '개요', content: '<p>1979년 혁명 후 창설. 이란-이라크전(1980~88) 당시 소년병까지 포함해 인해전술에 투입된 역사. 평시에는 도덕경찰·시위 진압·대학 감시 역할. 전시에는 수백만 명 동원 가능한 예비 전력. 2022년 마흐사 아미니 시위 때 진압의 주력이었다.</p>' }
+      ]
+    },
+    'hormuz': {
+      keywords: '호르무즈 해협 strait hormuz 원유 석유 봉쇄 초크포인트 페르시아만 chokepoint oil',
+      title: '호르무즈 해협',
+      en: 'STRAIT OF HORMUZ',
+      tldr: '폭 33km. 세계 원유 수송량의 약 20%가 통과하는 초크포인트. 이란이 한쪽 해안을 장악하며, "봉쇄"가 이란의 최후 카드.',
+      sections: [
+        { heading: '전략적 의미', content: '<p>페르시아만과 오만만을 잇는 좁은 해협. 사우디·이라크·쿠웨이트·UAE·카타르의 원유가 모두 여기를 통과해야 세계 시장에 나간다. 이란은 북쪽 해안+섬들(키시·라라크·호르무즈)을 장악.</p><ul><li><strong>일일 통과량</strong> — 약 2,100만 배럴 (세계 해상 원유의 1/3)</li><li><strong>대안 없음</strong> — 우회 파이프라인(사우디 동서 횡단)은 총 용량의 1/7 수준</li><li><strong>봉쇄 시</strong> — 유가 급등, 세계 경제 충격. 한국도 중동 원유 의존도 60%+</li></ul>' }
+      ]
+    },
+    'strategic-depth': {
+      keywords: '전략적 종심 strategic depth 종심 영토 방어 깊이 지형 요새',
+      title: '전략적 종심',
+      en: 'STRATEGIC DEPTH',
+      tldr: '적의 공격을 흡수할 수 있는 영토의 깊이와 지형적 이점. 산맥+사막+면적을 모두 가진 이란이 역사상 완전 정복당하지 않은 핵심 이유.',
+      sections: [
+        { heading: '핵심 개념', content: '<p>군사 용어. 적이 국경을 돌파해도 수도·핵심 시설까지 도달하려면 넓은 영토와 험한 지형을 돌파해야 한다. 이란은 서쪽에 자그로스 산맥(1,600km), 북쪽에 엘부르즈(5,671m), 동쪽에 카비르+루트 사막이 있어 360° 천연 요새다.</p><p>비교: 이라크(바그다드까지 평지 = 미군 3주 점령) vs 아프가니스탄(산악 = 20년 실패) vs 이란(더 넓고 더 험함).</p>' }
+      ]
+    },
+    'asymmetric': {
+      keywords: '비대칭 전략 전쟁 asymmetric warfare 미사일 드론 게릴라 guerrilla',
+      title: '비대칭 전략',
+      en: 'ASYMMETRIC WARFARE',
+      tldr: '약한 쪽이 강한 쪽과 같은 방식으로 싸우지 않고, 전혀 다른 방식(미사일·드론·해상유격·프록시)으로 전쟁 비용을 높이는 전략.',
+      sections: [
+        { heading: '이란의 적용', content: '<p>이란 해군은 미 해군의 1/100 수준. 정면 대결은 자살. 대신:</p><ul><li><strong>미사일·드론</strong> — 수천 기의 탄도/순항 미사일, 자폭드론. 대량 발사로 방공망 과부하</li><li><strong>해상유격</strong> — 고속정 수백 척으로 호르무즈에서 유조선 위협</li><li><strong>프록시</strong> — 5개 전선 동시 운영으로 적 자원 분산</li><li><strong>사이버</strong> — 금융·인프라 공격</li></ul><p>목표는 "이기는 것"이 아니라 "상대가 지칠 때까지 버티는 것". 미국의 이라크·아프간 철수가 이 전략의 성공 사례.</p>' }
+      ]
+    },
+    'proxy-war': {
+      keywords: '프록시 대리전 대리 전쟁 proxy war 간접전 냉전',
+      title: '프록시 전쟁 (대리전)',
+      en: 'PROXY WAR',
+      tldr: '강대국이 직접 전쟁하지 않고 제3의 세력을 지원해 간접적으로 싸우는 전쟁 형태. 이란의 핵심 전략.',
+      sections: [
+        { heading: '구조', content: '<p>이란은 직접전 능력이 약하므로 헤즈볼라·후티·PMF·하마스 등 대리세력을 통해 이스라엘·미국·사우디와 간접 대결한다.</p><ul><li><strong>장점</strong> — 비용 낮음, 부인 가능("우리가 한 게 아님"), 적 자원 분산</li><li><strong>단점</strong> — 통제력 제한(대리세력 독자행동), 확전 위험, 민간인 피해 → 국제 비난</li></ul><p>냉전 시대 미·소도 프록시전의 대가들이었다(한국전쟁, 베트남, 아프간). 이란은 이 모델을 중동에 적용.</p>' }
+      ]
+    },
+    'shia-crescent': {
+      keywords: '시아파 초승달 crescent shia 벨트 영향력 이란 이라크 시리아 레바논',
+      title: '시아파 초승달',
+      en: 'SHIA CRESCENT',
+      tldr: '이란→이라크→시리아→레바논으로 이어지는 시아파 영향력 벨트. 지도에서 보면 초승달 모양. 2004년 요르단 국왕이 처음 명명.',
+      sections: [
+        { heading: '구성', content: '<ul><li><strong>이란</strong> — 시아파 90%+. 벨트의 심장. IRGC가 전체를 지휘</li><li><strong>이라크</strong> — 시아파 60~65%. 2003년 후 시아파 정권 수립. PMF가 이란 연결고리</li><li><strong>시리아</strong> — 알라위파(시아파 분파) 아사드 정권을 이란이 지원. 내전에서 생존 도움</li><li><strong>레바논</strong> — 헤즈볼라가 사실상 남부 통치. 이스라엘 국경까지 이란 영향력 도달</li></ul><p>추가로 예멘(후티)까지 포함하면 "시아파 초승달 + 남쪽 연장선"이 된다.</p>' },
+        { heading: '전략적 의미', content: '<p>이란은 이 벨트를 통해 자국 국경에서 수천 km 떨어진 이스라엘·사우디 국경까지 군사적 영향력을 투사한다. 이것이 이스라엘과 사우디가 이란을 최대 위협으로 보는 이유. 미국의 이란 공격 동기 중 하나도 이 벨트를 끊는 것.</p>' }
+      ]
+    },
+    'imec': {
+      keywords: 'IMEC 인도 중동 유럽 경제 회랑 corridor 일대일로 BRI 물류 무역',
+      title: 'IMEC (인도-중동-유럽 경제회랑)',
+      en: 'INDIA-MIDDLE EAST-EUROPE ECONOMIC CORRIDOR',
+      tldr: '2023년 G20에서 발표된 물류 회랑. 인도→UAE→사우디→요르단→이스라엘→유럽 연결. 중국 일대일로(BRI) 대항마. 이란이 정중앙에 위치.',
+      sections: [
+        { heading: '경로와 의미', content: '<p>철도·항만·광케이블로 인도와 유럽을 중동 경유로 잇는 미국 주도 프로젝트. 중국의 일대일로에 대한 서방의 대안.</p><ul><li><strong>핵심</strong> — 이란은 이 회랑의 지리적 중심에 있다. 친이란 세력(헤즈볼라, 후티)이 경로를 위협</li><li><strong>전쟁과의 관계</strong> — IMEC 실현을 위해 이란 위협 제거가 필요하다는 논리</li><li><strong>비판</strong> — IMEC이 전쟁의 "실제 이유" 중 하나라는 분석. 공식적으로는 핵 위협이 명분</li></ul>' }
+      ]
+    },
+    'hezbollah': {
+      keywords: '헤즈볼라 히즈볼라 레바논 hezbollah 무장 로켓 이스라엘 남부 nasrallah 나스랄라',
+      title: '헤즈볼라',
+      en: 'HEZBOLLAH · حزب‌الله',
+      tldr: '레바논 기반 시아파 무장정당. 1982년 IRGC가 창설 지원. 전투원 약 10만. 이란의 가장 강력한 프록시이자 이스라엘의 최대 비국가 위협.',
+      sections: [
+        { heading: '개요', content: '<ul><li><strong>창설</strong> — 1982년 이스라엘의 레바논 침공에 대항. IRGC가 자금·훈련·무기 지원</li><li><strong>이중 성격</strong> — 레바논 의회 내 합법 정당이자 독자 무장력 보유. 병원·학교도 운영</li><li><strong>무장력</strong> — 로켓 15만 발 이상, 정밀유도미사일, 드론 보유. 이스라엘 북부 전역 사정권</li><li><strong>2006년</strong> — 이스라엘과 34일 전쟁. 이스라엘이 결정적 승리 못 거둠 → 아랍권에서 "저항의 상징"</li></ul>' }
+      ]
+    },
+    'houthi': {
+      keywords: '후티 후시 예멘 houthi ansar allah 홍해 상선 미사일 red sea',
+      title: '후티 (안사르 알라)',
+      en: 'HOUTHIS · ANSAR ALLAH',
+      tldr: '예멘 북부 자이디 시아파 무장단체. 이란 지원. 2024년부터 홍해 상선 공격·이스라엘 미사일 발사로 세계적 주목.',
+      sections: [
+        { heading: '개요', content: '<ul><li><strong>기원</strong> — 1990년대 예멘 북부 사아다 지역 시아파 부족 운동에서 출발</li><li><strong>내전</strong> — 2014년 수도 사나 장악. 사우디 주도 연합군과 교전 중</li><li><strong>이란 연결</strong> — 이란이 미사일·드론 기술 이전. 그러나 완전한 통제는 아님 (독자 판단도 함)</li><li><strong>홍해 위기</strong> — 가자 전쟁 이후 "이스라엘 관련 선박" 공격. 세계 해운 10% 차질. 수에즈 운하 대체 경로로 운임 급등</li></ul>' }
+      ]
+    },
+    'pmf': {
+      keywords: 'PMF 인민동원군 이라크 민병대 시아파 하쉬드 popular mobilization 시스타니',
+      title: 'PMF (인민동원군)',
+      en: 'POPULAR MOBILIZATION FORCES · الحشد الشعبي',
+      tldr: '이라크 시아파 민병대 연합. 2014년 IS 대항 결성. 약 15만 명. 이란 영향 아래 이라크 정치·군사에 깊숙이 관여.',
+      sections: [
+        { heading: '개요', content: '<p>2014년 IS(이슬람국가)가 이라크 북부를 장악하자 시아파 최고 종교지도자 시스타니의 파트와(종교 칙령)로 결성된 시아파 민병대 연합. IS 격퇴에 결정적 기여 후 이라크 정규 안보 기구로 편입.</p><ul><li><strong>이란 연결</strong> — 다수 여단이 IRGC 쿠드스군의 지시를 받음. 이란-이라크 간 "인적 다리"</li><li><strong>정치력</strong> — 이라크 의회에서도 세력화. 군사와 정치 동시 장악</li></ul>' }
+      ]
+    },
+    'hamas': {
+      keywords: '하마스 가자 팔레스타인 hamas gaza 10월7일 수니파 이스라엘',
+      title: '하마스',
+      en: 'HAMAS · حماس',
+      tldr: '가자지구 지배 수니파 무장단체. 이란 자금·무기 지원. 2023년 10월 7일 이스라엘 공격이 현재 전쟁의 직접적 도화선.',
+      sections: [
+        { heading: '개요', content: '<ul><li><strong>수니파이지만 이란 지원</strong> — 종파를 넘은 "반이스라엘" 연대. 이란에게 가자는 이스라엘 남쪽 견제</li><li><strong>2023.10.7</strong> — 1,200명 사망 공격 → 이스라엘 가자 전면전 → 헤즈볼라·후티 참전 → 이란-이스라엘 직접 교전으로 확전</li></ul>' }
+      ]
+    },
+    'iaea': {
+      keywords: 'IAEA 국제원자력기구 핵 사찰 농축 우라늄 원자력 nuclear atomic energy',
+      title: 'IAEA (국제원자력기구)',
+      en: 'INTERNATIONAL ATOMIC ENERGY AGENCY',
+      tldr: 'UN 산하 핵 감시 기구. 이란 핵 프로그램 사찰 담당. "고농축은 사실이나 핵무기 프로그램은 보이지 않는다"는 입장.',
+      sections: [
+        { heading: '이란 핵 문제에서의 역할', content: '<p>이란의 우라늄 농축 활동을 사찰·보고. 이란은 20%+ 농축(의료용 명분)을 진행했고, 일부는 60%까지 농축된 것으로 확인. 무기급은 90%+.</p><p><strong>핵심 쟁점:</strong> 고농축 우라늄 보유는 사실이지만, IAEA는 "핵무기 제조 프로그램의 존재는 확인되지 않는다"고 보고. 이는 2003년 이라크 WMD와 유사한 구도 — 미국은 위협을 주장하고 국제기구는 증거 부족을 말한다.</p>' }
+      ]
+    },
+    'wmd': {
+      keywords: 'WMD 대량살상무기 핵무기 화학무기 생물무기 weapons mass destruction 이라크',
+      title: 'WMD (대량살상무기)',
+      en: 'WEAPONS OF MASS DESTRUCTION',
+      tldr: '핵·화학·생물 무기 통칭. 2003년 이라크전의 명분이었으나 전후 미발견. 이란 전쟁에서도 "핵 명분"의 진위가 쟁점.',
+      sections: [
+        { heading: '이라크 교훈', content: '<p>2003년 미국은 이라크의 WMD를 전쟁 명분으로 내세웠다. 그러나 점령 후 WMD는 발견되지 않았다. "정보 조작" 논란. 이란 전쟁에서도 동일한 질문이 반복된다 — 핵 위협은 실제인가, 명분인가?</p>' }
+      ]
+    },
+    'swift-cips': {
+      keywords: 'SWIFT CIPS 스위프트 금융 결제 제재 은행 위안화 SPFS 국제송금 banking',
+      title: 'SWIFT / CIPS',
+      en: 'GLOBAL FINANCIAL MESSAGING SYSTEMS',
+      tldr: 'SWIFT는 서방 주도 국제 금융 통신망. CIPS는 중국의 대안 결제 시스템. 이란은 SWIFT에서 차단되어 CIPS로 우회.',
+      sections: [
+        { heading: '제재의 금융 무기', content: '<ul><li><strong>SWIFT</strong> — 벨기에 소재. 전 세계 은행 간 송금 메시지 시스템. 여기서 퇴출되면 국제 금융거래가 사실상 불가</li><li><strong>CIPS</strong> — 중국이 2015년 만든 위안화 결제 시스템. SWIFT의 중국판</li><li><strong>SPFS</strong> — 러시아의 자체 결제 시스템</li></ul><p>이란은 SWIFT 차단 후 중국 CIPS·러시아 SPFS를 통해 우회 결제. 이것이 이란-중국-러시아 경제 블록이 형성되는 구조적 원인.</p>' }
+      ]
+    },
+    'shadow-fleet': {
+      keywords: '그림자 함대 유령선 유조선 shadow fleet dark AIS STS 선박 제재회피 ship',
+      title: '그림자 함대',
+      en: 'SHADOW FLEET / DARK FLEET',
+      tldr: '제재 대상국 원유를 운반하는 신분 위장 유조선 집단. 150척+. 선박 추적장치(AIS) 끄고, 해상에서 유류 이동(STS) 방식으로 제재 우회.',
+      sections: [
+        { heading: '작동 방식', content: '<ul><li><strong>AIS 차단</strong> — 선박자동식별장치를 끄고 운항. "유령선"이 됨</li><li><strong>STS(Ship-to-Ship)</strong> — 해상에서 유조선끼리 원유를 옮겨 싣기. 출발지 추적 차단</li><li><strong>서류 위장</strong> — 선적국·소유자·보험을 수차례 바꿈. 페이퍼컴퍼니 활용</li><li><strong>경로</strong> — 이란→호르무즈→오만 해역(STS)→말라카 해협→중국</li></ul><p>미국이 완전 차단 못 하는 이유: 최대 수입국이 중국. 중국까지 제재하면 미·중 경제전쟁으로 확대.</p>' }
+      ]
+    },
+    'sanctions-paradox': {
+      keywords: '제재 역설 sanctions paradox 경제 고립 중국 의존 GDP',
+      title: '제재의 역설',
+      en: 'SANCTIONS PARADOX',
+      tldr: '이란 제재의 목적은 고립이었으나, 결과적으로 이란을 중국에 종속시키고 미국이 원하지 않는 중-이 동맹을 강화시킨 역설.',
+      sections: [
+        { heading: '구조', content: '<p>서방 제재 → 이란 서방 거래 불가 → 중국만 유일한 원유 구매자 → 이란 중국 의존도 90%+ → 중국, 할인 원유 확보 + 지정학적 지렛대 획득.</p><p>제재가 이란 GDP를 30% 깎은 것은 사실. 그러나 이란 체제를 무너뜨리지는 못했고, 오히려 중국-이란-러시아 연대(CRINK)를 만드는 데 기여. "적을 약하게 만들었지만, 적의 동맹을 강하게 만든" 셈.</p>' }
+      ]
+    },
+    'iran-1953': {
+      keywords: '1953 쿠데타 모사데크 CIA MI6 아약스 작전 ajax 석유 국유화 팔라비 coup',
+      title: '1953년 이란 쿠데타',
+      en: 'OPERATION AJAX / BOOT · 1953',
+      tldr: 'CIA+MI6가 민주 선출된 모사데크 총리를 축출한 사건. 이란 반미 감정의 역사적 기원. "외세가 주권을 빼앗는다"는 이란의 핵심 서사.',
+      sections: [
+        { heading: '경과', content: '<ul><li><strong>배경</strong> — 모사데크 총리가 영국 BP 소유 이란 석유를 국유화 선언</li><li><strong>실행</strong> — CIA "아약스 작전" + MI6 "부트 작전". 시위 조직, 군부 매수, 모사데크 체포</li><li><strong>결과</strong> — 팔라비 국왕 독재 복귀. 석유 이권 서방에 재분배. 25년간 친미 독재</li><li><strong>유산</strong> — 1979년 이란 혁명의 직접적 원인. "미국은 우리 민주주의를 빼앗았다"는 기억이 이란 외교의 DNA</li></ul>' }
+      ]
+    },
+    'iran-iraq-war': {
+      keywords: '이란 이라크 전쟁 1980 1988 사담 후세인 화학무기 iran iraq war 8년전쟁',
+      title: '이란-이라크 전쟁',
+      en: 'IRAN-IRAQ WAR · 1980~1988',
+      tldr: '8년간 100만+ 사상자. 사담 후세인(미국 지원)이 침공. 이란은 화학무기까지 당하며 홀로 버텼다. "세계가 등 돌려도 싸운다"의 원체험.',
+      sections: [
+        { heading: '핵심 사실', content: '<ul><li><strong>1980년</strong> — 사담 후세인의 이라크가 이란 침공. 혁명 혼란을 틈타 영토 빼앗기 시도</li><li><strong>미국 지원</strong> — 미국이 이라크에 위성정보·무기 제공. 이란 화학무기 피해를 알면서도 묵인</li><li><strong>화학무기</strong> — 이라크가 머스타드가스·신경작용제 사용. 이란 민간인 포함 수만 명 피해</li><li><strong>결과</strong> — 8년 교착 후 원점 정전. 이란 사상자 50만+. 경제 파탄</li></ul><p>이 전쟁은 이란에게 "세계는 우리 편이 아니다, 스스로 싸워야 한다"는 교훈을 남겼다. 현재의 자주 국방·비대칭 전략의 기원.</p>' }
+      ]
+    },
+    'iran-revolution': {
+      keywords: '1979 혁명 호메이니 팔라비 이슬람 공화국 revolution khomeini 대사관 인질 shah',
+      title: '1979년 이란 혁명',
+      en: 'IRANIAN REVOLUTION · 1979',
+      tldr: '팔라비 왕조(친미 독재)를 무너뜨리고 호메이니가 이끄는 이슬람 공화국을 수립. 현재 이란 체제의 출발점.',
+      sections: [
+        { heading: '경과와 영향', content: '<ul><li><strong>원인</strong> — 1953 쿠데타로 복귀한 팔라비 국왕의 25년 독재·부패·서구화 정책 + 빈부격차</li><li><strong>혁명</strong> — 호메이니(시아파 성직자) 주도. 학생·노동자·성직자 연합. 1979년 2월 왕정 붕괴</li><li><strong>체제</strong> — 이슬람 공화국 수립. 최고지도자(벨라야테 파키) 체제 = 성직자가 최종 권한</li><li><strong>미국 대사관 인질</strong> — 444일간 52명 억류. 미-이란 관계 완전 단절의 시작</li></ul><p>이 혁명이 중동을 바꾼 이유: "이슬람이 서구 지배에 승리할 수 있다"는 메시지를 전 이슬람권에 전파. 사우디가 대항해 와하비즘 수출 강화 → 수니-시아 경쟁 격화.</p>' }
+      ]
+    }
+  }
+};
+
+/* ── GLOSSARY FUNCTIONS ── */
+function openGlossary() {
+  renderGlossList();
+  document.getElementById('glossSearch').value = '';
+  document.getElementById('glossOverlay').classList.add('open');
+  document.getElementById('glossPanel').classList.add('open');
+  setTimeout(function(){ document.getElementById('glossSearch').focus(); }, 350);
+}
+function closeGlossary() {
+  document.getElementById('glossOverlay').classList.remove('open');
+  document.getElementById('glossPanel').classList.remove('open');
+}
+function filterGloss(val) { renderGlossList(val); }
+function highlightMatch(text, q) {
+  if (!q) return text;
+  var idx = text.toLowerCase().indexOf(q);
+  if (idx === -1) return text;
+  return text.substring(0,idx)+'<mark style="background:var(--accent-dim);color:var(--accent);padding:0 2px;border-radius:1px">'+text.substring(idx,idx+q.length)+'</mark>'+text.substring(idx+q.length);
+}
+function renderGlossList(filter) {
+  var body = document.getElementById('glossBody');
+  var q = (filter||'').trim().toLowerCase();
+  var html = '';
+  if (q) {
+    var matched = [];
+    Object.keys(glossData.terms).forEach(function(key){
+      var t = glossData.terms[key];
+      var haystack = (t.title+' '+t.en+' '+(t.keywords||'')+' '+t.tldr).toLowerCase();
+      if (haystack.indexOf(q) !== -1) matched.push(key);
+    });
+    if (matched.length === 0) {
+      html = '<div class="gloss-no-result">검색 결과 없음</div>';
+    } else {
+      matched.forEach(function(key){
+        var t = glossData.terms[key];
+        html += '<div class="gloss-item" onclick="showGlossTerm(\''+key+'\')">';
+        html += '<span class="gi-arrow">→</span>';
+        html += '<h4>'+highlightMatch(t.title,q)+'</h4>';
+        html += '<div class="gi-sub">'+highlightMatch(t.tldr.substring(0,80),q)+'…</div>';
+        html += '</div>';
+      });
+    }
+  } else {
+    glossData.categories.forEach(function(cat){
+      html += '<div class="gloss-list-tag">'+cat.tag+'</div>';
+      cat.terms.forEach(function(key){
+        var t = glossData.terms[key];
+        if (!t) return;
+        html += '<div class="gloss-item" onclick="showGlossTerm(\''+key+'\')">';
+        html += '<span class="gi-arrow">→</span>';
+        html += '<h4>'+t.title+'</h4>';
+        html += '<div class="gi-sub">'+t.tldr.substring(0,60)+'…</div>';
+        html += '</div>';
+      });
+    });
+  }
+  body.innerHTML = html;
+}
+function showGlossTerm(key) {
+  var t = glossData.terms[key];
+  if (!t) return;
+  var body = document.getElementById('glossBody');
+  var html = '<div class="gloss-detail active">';
+  html += '<button class="gloss-detail-back" onclick="renderGlossList()">← 목록으로</button>';
+  html += '<h2>' + t.title + '</h2>';
+  html += '<span class="gd-en">' + t.en + '</span>';
+  html += '<div class="gd-tldr"><p>' + t.tldr + '</p></div>';
+  t.sections.forEach(s => {
+    html += '<div class="gd-section">';
+    html += '<h5>' + s.heading + '</h5>';
+    if (s.type === 'timeline') {
+      html += '<div class="gd-timeline">' + s.content + '</div>';
+    } else {
+      html += s.content;
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  body.innerHTML = html;
+  body.scrollTop = 0;
+}
+/* inline trigger */
+function gt(key) {
+  openGlossary();
+  setTimeout(function(){ showGlossTerm(key); }, 100);
+}
+
+</script>
+
+</body>
+</html>
